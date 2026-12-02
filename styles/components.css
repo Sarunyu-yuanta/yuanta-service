@@ -339,3 +339,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* =====================================================================
+   On a real phone (touch screen) the device shows its own status bar, so the
+   Figma status bar mock (9:41, signal, battery) is hidden — its 51px space stays,
+   so the layout is unchanged. The bottom bar clears the home indicator.
+   ===================================================================== */
+@media (hover: none) and (pointer: coarse) {
+  .status-bar > * { visibility: hidden; }
+  .tabbar { height: max(80px, calc(68px + env(safe-area-inset-bottom))); }
+  /* keep the last content clear of the taller bar */
+  .frame--sub { padding-bottom: max(152px, calc(140px + env(safe-area-inset-bottom))); }
+}

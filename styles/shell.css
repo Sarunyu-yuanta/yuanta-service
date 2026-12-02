@@ -19,3 +19,7 @@ aside p.sub { font-size: 12px; color: #5c6c86; margin: 0 0 16px; }
 .overlay.on { display: block; }
 .meta { font-size: 12px; color: #5c6c86; margin-top: 12px; text-align: center; }
 @media (max-width: 760px) { body { flex-direction: column; } aside { width: 100%; height: auto; position: static; } }
+
+/* Phones: no shell. ShellClient sends them straight to the full-screen prototype;
+   hide the shell meanwhile so it never flashes. */
+@media (max-width: 640px) { aside, .stage { display: none !important; } body { background: #101318; } }

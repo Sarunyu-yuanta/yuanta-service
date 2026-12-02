@@ -30,10 +30,17 @@ export default function ShellClient({ showOverlay }: { showOverlay: boolean }) {
   const [opacity, setOpacity] = useState(50);
   const restored = useRef(false);
 
-  // Restore the last viewed screen.
+  // Restore the last viewed screen. On a phone there is no shell: open the prototype
+  // itself full-screen (like the real app) at the last viewed screen.
   useEffect(() => {
     if (restored.current) return;
     restored.current = true;
+    if (matchMedia("(max-width: 640px)").matches) {
+      let last = "00-streaming";
+      try { last = localStorage.getItem("ys-screen") || last; } catch {}
+      location.replace(`/screens/${FLAT.some((s) => s[0] === last) ? last : "00-streaming"}`);
+      return;
+    }
     try {
       const k = FLAT.findIndex((s) => s[0] === localStorage.getItem("ys-screen"));
       if (k > 0) { setIdx(k); setSrc(`/screens/${FLAT[k][0]}`); }
