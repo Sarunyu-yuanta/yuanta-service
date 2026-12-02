@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Streaming" };
 export default function Page() {
   return (
     <>
-      <main className="frame" style={{ height: "812px" } as React.CSSProperties}>
+      <main className="frame st-frame" style={{ height: "812px" } as React.CSSProperties}>
         {" "}
         <div className="crop crop--top">
           <img src="/assets/img/streaming-app.png" alt="Streaming SET index" />

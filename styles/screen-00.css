@@ -10,3 +10,13 @@
   .services-hit { position: absolute; left: 5px; top: 522px; width: 74px; height: 96px; }
   .noti-badge { position: absolute; left: 50px; top: 531px; width: 14px; height: 14px; }
   .noti-badge::after { content: ""; position: absolute; inset: 12.5%; border-radius: 24px; background: var(--red-noti); box-shadow: 0 0 0 1.5px var(--bg-app); }
+
+/* Real phone: crop the screenshot's own status bar (top 24px, "5:27") — the phone shows
+   its real one — and start below the phone's status-bar inset. */
+@media (hover: none) and (pointer: coarse) {
+  .st-frame { padding-top: var(--sb); }
+  .crop--top { height: 649px; }
+  .crop--top img { top: -24px; height: 771px; }
+  .services-hit { top: calc(498px + var(--sb)); }
+  .noti-badge { top: calc(507px + var(--sb)); }
+}

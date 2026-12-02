@@ -63,3 +63,8 @@
 .ex-panel--in .ex-grid { animation: ex-panel-in .16s ease-out both; }
 @keyframes ex-panel-in { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .ex-panel--in .ex-grid { animation: none; } }
+
+/* Real phone: sheet sits right under the nav row whatever the status-bar height (see components.css) */
+@media (hover: none) and (pointer: coarse) {
+  .ex-scrim { top: calc(40px + var(--sb)); }
+}

@@ -344,12 +344,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 }
 
 /* =====================================================================
-   On a real phone (touch screen) the device shows its own status bar, so the
-   Figma status bar mock (9:41, signal, battery) is hidden — its 51px space stays,
-   so the layout is unchanged. The bottom bar clears the home indicator.
+   On a real phone (touch screen) the device draws its own status bar (time, 4G,
+   battery). The Figma status-bar mock (51px) is replaced by the phone's real
+   status-bar height, --sb = env(safe-area-inset-top):
+   - Safari / Chrome tab: the page starts below the status bar → --sb = 0, no gap;
+     Safari tints the status-bar area with the header colour (background-color below).
+   - Home-screen app (black-translucent): the header runs up behind the status bar.
+   Desktop / the 375px shell keep the exact Figma layout (51px mock visible).
    ===================================================================== */
+.subheader { background-color: #172a40; } /* solid colour under the gradient, used for Safari's top tint */
 @media (hover: none) and (pointer: coarse) {
+  :root { --sb: env(safe-area-inset-top, 0px); }
+  .status-bar { height: var(--sb); }
   .status-bar > * { visibility: hidden; }
+  .frame--sub { padding-top: calc(92px + var(--sb)); }
   .tabbar { height: max(80px, calc(68px + env(safe-area-inset-bottom))); }
   /* keep the last content clear of the taller bar */
   .frame--sub { padding-bottom: max(152px, calc(140px + env(safe-area-inset-bottom))); }
