@@ -1,6 +1,6 @@
 /* ===== 02 AI Assistant (Figma 6103:93981) ===== */
 /* Content block ends at y=971, bottom bar starts at 973 → 2px extra bottom space. */
-.ai-frame { padding-bottom: 154px; }
+.ai-frame { padding-bottom: calc(var(--btm-h) + 2px); }
 
 .ai-chat {
   width: 375px; padding: 24px 16px 16px;

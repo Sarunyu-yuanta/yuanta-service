@@ -7,6 +7,9 @@ import TabBar from "./TabBar";
    (the chat screen types its welcome and focuses its own input). On the chat screen
    the input is live and handled by lib/chat.ts. */
 const ICON = "/assets/icons/";
+// The app tab bar (Home / Market / …) is hidden on the YUANTA Services screens for now
+// (bottom = ask bar only, 72px; CSS var --btm-h). Streaming keeps its own tab bar.
+const SHOW_TABBAR = false;
 const CHAT = "/screens/02-ai-assistant";
 
 export default function BottomBar({ chat = false }: { chat?: boolean }) {
@@ -43,7 +46,7 @@ export default function BottomBar({ chat = false }: { chat?: boolean }) {
           <img decoding="sync" className="ico ico-20" src={`${ICON}user.svg`} alt="Profile" />
         </a>
       </div>
-      <TabBar active="home" />
+      {SHOW_TABBAR && <TabBar active="home" />}
     </footer>
   );
 }

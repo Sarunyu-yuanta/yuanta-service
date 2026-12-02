@@ -1,4 +1,4 @@
 /* Screen 10 — Wealth (Figma 6299:9496, 375×1990).
    The Figma frame contains only the sub header (143) and bottom bar (152);
    the content area between them is empty, so the page just reserves the frame height. */
-.wl-frame { min-height: 1990px; }
+.wl-frame { min-height: calc(1990px - 143px - 152px + var(--hdr-h) + var(--btm-h)); }

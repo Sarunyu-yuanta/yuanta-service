@@ -36,7 +36,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   align-items: center;
   overflow-x: hidden;
 }
-.frame--sub { padding-top: 143px; padding-bottom: 152px; } /* sub-header + AI bar/tab bar */
+:root {
+  /* Fixed header / bottom heights. Figma: 143 (status 51 + nav 40 + chips 52) and 152 (ask 72 + tab bar 80).
+     Status bar, nav row and tab bar are hidden for now → chips only / ask bar only. */
+  --hdr-h: 52px;
+  --btm-h: 72px;
+}
+.frame--sub { padding-top: var(--hdr-h); padding-bottom: var(--btm-h); } /* sub-header + AI bar */
 
 /* ---------- Typography helpers ---------- */
 .t-h5 { font-size: var(--size-xl); line-height: var(--lh-8); font-weight: 700; }
@@ -352,13 +358,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
    - Home-screen app (black-translucent): the header runs up behind the status bar.
    Desktop / the 375px shell keep the exact Figma layout (51px mock visible).
    ===================================================================== */
-.subheader { background-color: #172a40; } /* solid colour under the gradient, used for Safari's top tint */
+.subheader { background-color: var(--bg-app); } /* solid colour under the gradient, used for Safari's top tint (matches the chip row) */
 @media (hover: none) and (pointer: coarse) {
-  :root { --sb: env(safe-area-inset-top, 0px); }
+  :root {
+    --sb: env(safe-area-inset-top, 0px);
+    --hdr-h: calc(52px + var(--sb));
+    --btm-h: calc(72px + env(safe-area-inset-bottom));
+  }
+  /* header (chip row) starts right under the phone's real status bar */
+  .subheader { padding-top: var(--sb); }
+  /* ask bar clears the home indicator */
+  .askbar { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   .status-bar { height: var(--sb); }
   .status-bar > * { visibility: hidden; }
-  .frame--sub { padding-top: calc(92px + var(--sb)); }
+  /* Streaming's tab bar clears the home indicator */
   .tabbar { height: max(80px, calc(68px + env(safe-area-inset-bottom))); }
-  /* keep the last content clear of the taller bar */
-  .frame--sub { padding-bottom: max(152px, calc(140px + env(safe-area-inset-bottom))); }
 }

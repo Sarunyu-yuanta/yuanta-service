@@ -10,8 +10,8 @@
 
 /* Frame heights: Figma content runs under the fixed bottom bar, so clamp the page to the frame height. */
 .bt-frame { overflow: hidden; }
-.bt-frame--08 { height: 2220px; }
-.bt-frame--09 { height: 1990px; }
+.bt-frame--08 { height: calc(2220px - 143px - 152px + var(--hdr-h) + var(--btm-h)); }
+.bt-frame--09 { height: calc(1990px - 143px - 152px + var(--hdr-h) + var(--btm-h)); }
 .bt-frame > * { flex: none; }
 
 /* ---------- Hero (gradient into brand deep, overlapped by next block) ---------- */

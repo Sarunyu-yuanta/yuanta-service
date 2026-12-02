@@ -1,7 +1,11 @@
 import ChipsScroll from "./ChipsScroll";
 
-/* Shared Sub Header (143px, fixed): status bar, "‹ Home" (→ Streaming), title, chip row.
-   Server-rendered, so it is in the very first frame of every screen. */
+/* Shared Sub Header (fixed): status bar, "‹ Home" (→ Streaming), title, chip row.
+   Server-rendered, so it is in the very first frame of every screen.
+   SHOW_TOP_BARS = false hides the status-bar mock and the "‹ Home · YUANTA Services" row
+   (header = chip row only, 52px; CSS var --hdr-h). Set it to true to bring them back (143px)
+   and restore --hdr-h in styles/components.css. */
+const SHOW_TOP_BARS = false;
 const ICON = "/assets/icons/";
 
 export const SERVICE_TABS = [
@@ -43,19 +47,21 @@ export default function SubHeader({
 }) {
   return (
     <header className="subheader">
-      <StatusBar />
-      <div className="subheader__nav">
-        {/* "‹ Home" always returns to the Streaming app (entry point of the flow) */}
-        <a className="subheader__back" href="/screens/00-streaming">
-          <img decoding="sync" className="ico ico-20" src={`${ICON}caret-left-blue.svg`} alt="" />
-          <span>{back}</span>
-        </a>
-        <div className="subheader__title">{title}</div>
-        <div className="subheader__back subheader__back--ghost" aria-hidden="true">
-          <img decoding="sync" className="ico ico-20" src={`${ICON}caret-left-hidden.svg`} alt="" />
-          <span>{back}</span>
+      {SHOW_TOP_BARS && <StatusBar />}
+      {SHOW_TOP_BARS && (
+        <div className="subheader__nav">
+          {/* "‹ Home" always returns to the Streaming app (entry point of the flow) */}
+          <a className="subheader__back" href="/screens/00-streaming">
+            <img decoding="sync" className="ico ico-20" src={`${ICON}caret-left-blue.svg`} alt="" />
+            <span>{back}</span>
+          </a>
+          <div className="subheader__title">{title}</div>
+          <div className="subheader__back subheader__back--ghost" aria-hidden="true">
+            <img decoding="sync" className="ico ico-20" src={`${ICON}caret-left-hidden.svg`} alt="" />
+            <span>{back}</span>
+          </div>
         </div>
-      </div>
+      )}
       {!noChips && (
         <div className="subheader__chips-row">
           <div className="ys-logo">

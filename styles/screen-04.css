@@ -4,8 +4,8 @@
 .ex-frame { height: 812px; padding-bottom: 0; overflow: hidden; }
 
 .ex-scrim {
-  position: fixed; top: 91px; left: 50%; transform: translateX(-50%); z-index: 30;
-  width: 375px; height: 641px; padding-bottom: 50px;
+  position: fixed; top: calc(var(--hdr-h) - 52px); left: 50%; transform: translateX(-50%); z-index: 30;
+  width: 375px; bottom: var(--btm-h); /* dims the page between the top bars and the ask bar */
   background: rgba(0, 0, 0, 0.7);
   display: flex; align-items: flex-start;
 }
@@ -64,7 +64,3 @@
 @keyframes ex-panel-in { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .ex-panel--in .ex-grid { animation: none; } }
 
-/* Real phone: sheet sits right under the nav row whatever the status-bar height (see components.css) */
-@media (hover: none) and (pointer: coarse) {
-  .ex-scrim { top: calc(40px + var(--sb)); }
-}

@@ -1,6 +1,6 @@
 /* ===== 03 Account (Figma 6103:94108) ===== */
 /* Content ends at y=857, bottom bar starts at 858 → 1px extra bottom space. */
-.ac-frame { padding-bottom: 153px; }
+.ac-frame { padding-bottom: calc(var(--btm-h) + 1px); }
 .ac-top { display: flex; flex-direction: column; align-items: flex-start; }
 
 /* Zero-height Figma line: the 1px stroke is drawn just above the line's y (inset -1px 0 0 0). */
