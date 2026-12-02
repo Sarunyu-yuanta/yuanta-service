@@ -17,10 +17,6 @@ export default function Page() {
         <div className="crop crop--menu">
           <img src="/assets/img/streaming-icons.png" alt="" />
         </div>{" "}
-        {/* Tab bar: code layer (Figma shows only the top 59px of the 80px bar here) */}{" "}
-        <div className="tab-clip">
-          <TabBar active="home" />
-        </div>{" "}
         <a
           className="services-hit"
           href="/screens/01-home"
@@ -29,6 +25,10 @@ export default function Page() {
           aria-label="Open YUANTA Services"
         ></a>{" "}
       </main>
+      {/* Same fixed tab bar as every other screen (Figma crops it at y 753; pinned here for consistency) */}
+      <footer className="tabs-only">
+        <TabBar active="home" />
+      </footer>
     </>
   );
 }

@@ -4,7 +4,8 @@
   .crop img { position: absolute; left: 0; width: 100%; max-width: none; }
   .crop--top { height: 673px; } .crop--top img { height: 114.56%; top: 0; }
   .crop--menu { height: 80px; } .crop--menu img { height: 963.78%; top: -403.76%; }
-  .tab-clip { height: 59px; width: 375px; flex: none; overflow: hidden; }
+  /* Tab bar pinned to the bottom of the viewport, exactly like .bottom on the other screens */
+  .tabs-only { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 375px; z-index: 20; }
   /* Hit / hover area = icon + label (x 15–69, y 532–607) + 10px padding on every side */
   .services-hit { position: absolute; left: 5px; top: 522px; width: 74px; height: 96px; }
   .noti-badge { position: absolute; left: 50px; top: 531px; width: 14px; height: 14px; }
