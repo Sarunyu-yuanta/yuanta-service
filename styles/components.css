@@ -1,6 +1,9 @@
 /* Shared components for all YUANTA Services screens */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* iOS Safari / Android Chrome otherwise auto-enlarge text (text autosizing), which makes
+   titles wider than the Figma layout and wrap. Keep the designed sizes. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* No visible page scrollbar (like a phone). Otherwise pages taller than the window get a
    classic scrollbar and shorter ones don't, so the centred 375px layout jumps sideways
    between screens. Wheel / trackpad / touch scrolling still work. */

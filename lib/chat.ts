@@ -107,7 +107,9 @@ export function initChat(): () => void {
     const bubble = msg.querySelector<HTMLElement>(".ai-bubble")!;
     const fol = msg.querySelector<HTMLElement>(".ai-follow");
     const fixedH = bubble.style.height;
+    const minH = bubble.style.minHeight;
     bubble.style.height = "";                 // let it grow while streaming
+    bubble.style.minHeight = "";
     bubble.classList.add("ai-wait");
     fol?.classList.add("ai-wait");
     msg.classList.remove("ai-wait");
@@ -118,7 +120,8 @@ export function initChat(): () => void {
     done();
     bubble.classList.remove("ai-wait");
     await stream(bubble);
-    bubble.style.height = fixedH;            // back to the exact Figma height
+    bubble.style.height = fixedH;            // back to the Figma size
+    bubble.style.minHeight = minH;
     await sleep(250);
     await revealFollow(fol);
   }

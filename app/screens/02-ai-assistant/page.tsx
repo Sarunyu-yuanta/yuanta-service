@@ -33,7 +33,7 @@ export default function Page() {
             <img className="ico ico-24" src="/assets/icons/open-ai-logo.svg" alt="" />{" "}
             <div className="ai-msg__body">
               {" "}
-              <div className="ai-bubble ai-bubble--bot" style={{ height: "112px" } as React.CSSProperties}>
+              <div className="ai-bubble ai-bubble--bot" style={{ minHeight: "112px" } as React.CSSProperties}>
                 {" "}
                 <p className="t-b2 ai-bubble__text">
                   {

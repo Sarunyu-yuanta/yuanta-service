@@ -214,9 +214,9 @@ export default function Page() {
         {/* Key Opportunities Today */}{" "}
         <section className="section section--round qb-opps">
           {" "}
-          <div className="section-head" style={{ height: "48px" } as React.CSSProperties}>
+          <div className="section-head" style={{ minHeight: "48px" } as React.CSSProperties}>
             {" "}
-            <p className="t-s1b" style={{ width: "197px" } as React.CSSProperties}>
+            <p className="t-s1b nowrap">
               {"Key Opportunities Today"}
             </p>{" "}
             <p className="t-cap c-mb100">{"Tap any card for full research insights."}</p>{" "}
@@ -257,7 +257,7 @@ export default function Page() {
           {" "}
           <div className="section-head">
             {" "}
-            <p className="section-head__title t-grad" style={{ width: "130px" } as React.CSSProperties}>
+            <p className="section-head__title t-grad nowrap" style={{ alignSelf: "flex-start" } as React.CSSProperties}>
               {"Block Trade Hub"}
             </p>{" "}
             <p className="t-cap c-mb200">{"Trade rising and falling markets with leverage."}</p>{" "}
