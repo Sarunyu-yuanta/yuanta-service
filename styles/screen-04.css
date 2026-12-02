@@ -56,3 +56,10 @@
 /* Thai labels: Figma wraps them per character; those break points are reproduced with <br> in the markup. */
 /* Second line truncated per character ("Auto Tra…") like Figma, instead of dropping the whole word. */
 .ex-1l { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Tab switch inside the sheet (components/explore/ExploreSheet.tsx): the grid swaps in place
+   with a short fade; the sheet, tabs and background never re-render or move. */
+.ex-tab { transition: color .15s ease, box-shadow .15s ease; }
+.ex-panel--in .ex-grid { animation: ex-panel-in .16s ease-out both; }
+@keyframes ex-panel-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .ex-panel--in .ex-grid { animation: none; } }
