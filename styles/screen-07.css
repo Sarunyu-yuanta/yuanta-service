@@ -1,0 +1,102 @@
+/* Screen 07 — Research (Figma 6238:4630). Classes prefixed .rs- */
+
+/* ---------- Shared bits ---------- */
+.rs-copy { display: flex; flex-direction: column; gap: 8px; width: 100%; color: var(--text-white); }
+.rs-meta {
+  display: flex; gap: 4px; align-items: center; width: 100%;
+  font-size: 12px; line-height: 16px; color: var(--mb-200); white-space: nowrap; overflow: hidden;
+}
+.rs-tags { display: flex; gap: 4px; align-items: center; width: 100%; white-space: nowrap; overflow: hidden; }
+.tag .sb { font-weight: 600; }
+.rs-line { height: 0; width: 100%; position: relative; flex: none; }
+.rs-line img { position: absolute; left: 0; top: -1px; }
+
+/* Horizontal carousel (full-bleed to the frame edge, like Figma's clip at 375) */
+.rs-scroller {
+  display: flex; align-items: flex-start; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -16px; padding: 0 16px; scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+}
+.rs-scroller::-webkit-scrollbar { display: none; }
+.rs-scroller > * { flex: none; scroll-snap-align: start; }
+
+/* Banner Slide dots */
+.rs-dots { display: flex; gap: 4px; align-items: center; justify-content: center; width: 100%; height: 6px; }
+.rs-dots span { width: 6px; height: 6px; border-radius: 12px; background: var(--mb-400); transition: width .2s, background-color .2s; }
+.rs-dots span.is-active { width: 32px; background: var(--bg-brand-primary); }
+
+/* ---------- Morning Brief ---------- */
+.rs-brief-title { display: flex; gap: 4px; align-items: flex-start; white-space: nowrap; }
+.rs-brief-title span:last-child { color: var(--text-white); }
+.rs-brief { gap: 16px; align-items: stretch; }
+.rs-brief-card {
+  width: 300px; height: 240px;
+  display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+  padding: var(--sp-3_5) var(--sp-4); border-radius: var(--r-2xl);
+  background: linear-gradient(to bottom, var(--c) 25.5%, rgba(0, 0, 0, 0.1));
+}
+.rs-brief-card .rs-copy--fill { flex: 1 0 0; min-height: 0; }
+.rs-tag-s1 { background: #eb6101; } /* Secondary/S1 600 — no token */
+
+/* ---------- Strategy ---------- */
+.rs-strat-sec { background: var(--bg-app); }
+.rs-strat { gap: 24px; height: 206px; }
+.rs-strat-card { width: 343px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.rs-strat-card--tight { gap: 8px; height: 164px; }
+.rs-strat-foot { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.rs-strat-foot .rs-meta { width: auto; }
+.rs-btn-xs {
+  display: flex; gap: var(--sp-0_5); align-items: center; justify-content: center;
+  padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-1_5); border-radius: var(--r-default);
+  font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-info); white-space: nowrap;
+}
+
+/* ---------- Company ---------- */
+.rs-co-sec { padding-bottom: 48px; background: linear-gradient(to bottom, var(--bg-app) 61.058%, var(--brand-deep)); }
+.rs-co-card {
+  width: 100%; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+  padding: var(--sp-4); border-radius: var(--r-2xl); background: var(--mb-600); overflow: hidden;
+}
+.rs-co-scroller {
+  width: 311px; display: flex; gap: 16px; align-items: flex-start;
+  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+}
+.rs-co-scroller::-webkit-scrollbar { display: none; }
+.rs-co-item { width: 311px; flex: none; scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.rs-tick { background: #155dfc; font-weight: 600; } /* icon/theme/blue/primary — no token */
+.rs-earn {
+  width: 100%; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+  padding: var(--sp-3_5) var(--sp-4); border-radius: var(--r-2xl); background: #032e15; /* Green/950 */
+}
+.rs-earn > .tag { background: #0d542b; color: var(--bg-green); } /* Green/900 */
+
+/* ---------- All Research ---------- */
+.rs-all-sec { position: relative; margin-top: -24px; background: var(--bg-app); }
+.rs-all-head { height: 48px; }
+.rs-all-head__title { display: flex; gap: 4px; align-items: center; }
+.rs-item { display: flex; flex-direction: column; padding: var(--sp-1) 0; width: 100%; }
+.rs-item__tags { display: flex; gap: 8px; align-items: center; height: 18px; }
+.rs-pill {
+  display: flex; gap: var(--sp-0_5); align-items: center; justify-content: center; flex: none;
+  padding: var(--sp-0_5) var(--sp-1); border-radius: var(--r-default); overflow: hidden;
+  background: var(--bg-white); box-shadow: inset 0 0 0 1px var(--blue-200);
+  font-size: 9px; line-height: 14px; color: var(--icon-brand); white-space: nowrap;
+}
+.rs-pill--purple { box-shadow: inset 0 0 0 1px #e9d4ff; color: #9810fa; } /* purple soft/primary — no token */
+.rs-pill--hot {
+  width: 54px; color: var(--text-white);
+  background: linear-gradient(to left, var(--yel-400) 2.817%, var(--yel-800));
+  box-shadow: inset 0 0 0 1px var(--yel-800);
+}
+.rs-pill--hot img { width: 14px; height: 14px; }
+.rs-item__body { display: flex; gap: var(--sp-3); align-items: center; padding-top: var(--sp-2); }
+.rs-item__body--top { align-items: flex-start; }
+.rs-thumb { width: 64px; height: 64px; flex: none; position: relative; border-radius: var(--r-lg); overflow: hidden; }
+.rs-thumb img { position: absolute; height: 100%; width: 178.73%; max-width: none; left: -78.65%; top: 0.53%; }
+.rs-item__text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 6px; }
+.rs-item__row { display: flex; gap: var(--sp-2); align-items: flex-start; width: 100%; }
+.rs-item__title {
+  flex: 1 0 0; min-width: 1px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rs-item__date { width: 70px; font-size: 12px; line-height: 16px; color: var(--icon-tertiary); white-space: nowrap; }

@@ -1,0 +1,201 @@
+/* Screens 08 Block Trade (Figma 6243:7791, 375×2220) and 09 YT Products (Figma 6296:7127, 375×1990).
+   Class prefix: .bt-  (shared by both pages). Reuses .stat-pair/.stat-box, .yt-split, .theme-card/.theme-row
+   from screens.css and .chip/.tag/.divider from components.css. */
+:root {
+  --bt-red: #e7000b;        /* text/theme/red/primary (no token) */
+  --bt-green-200: #b9f8cf;  /* Green/200 */
+  --bt-buy: #00943a;        /* bg/trading/buy/primary */
+  --bt-sky: #00a1e9;        /* card stroke (Primary/Gradient start) */
+}
+
+/* Frame heights: Figma content runs under the fixed bottom bar, so clamp the page to the frame height. */
+.bt-frame { overflow: hidden; }
+.bt-frame--08 { height: 2220px; }
+.bt-frame--09 { height: 1990px; }
+.bt-frame > * { flex: none; }
+
+/* ---------- Hero (gradient into brand deep, overlapped by next block) ---------- */
+.bt-hero {
+  width: 375px; margin-bottom: -24px; padding: 24px 16px 48px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: linear-gradient(to bottom, #101318 61.058%, var(--brand-deep));
+}
+.bt-head { display: flex; flex-direction: column; gap: 4px; }
+.bt-head .t-cap { color: var(--mb-200); }
+
+/* ---------- Rounded block (radius 24 top) ---------- */
+.bt-block {
+  position: relative; width: 375px; padding: 24px 16px 16px;
+  display: flex; flex-direction: column; gap: 16px;
+  border-radius: var(--r-3xl) var(--r-3xl) 0 0;
+}
+.bt-block--tabs { background: linear-gradient(to bottom, #101318, #010e1e); }
+.bt-block--list {
+  padding: 16px 16px 48px; margin-bottom: -24px;
+  background: linear-gradient(to bottom, #0f1319, #101828 74.873%, var(--brand-deep));
+}
+.bt-block--ai { padding: 24px 16px; background: #101318; }
+.bt-block--sim { background: linear-gradient(to top, #0f1319, #101828 74.873%, var(--brand-deep)); }
+
+/* ---------- Text tabs with underline ---------- */
+.bt-tabs { display: flex; flex-direction: column; gap: 8px; }
+.bt-tabs__row { display: flex; gap: 24px; align-items: center; }
+.bt-tabs__row button { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--mb-200); white-space: nowrap; }
+.bt-tabs__row button.is-active { color: var(--text-white); }
+.bt-tabs__track { position: relative; height: 1px; background: var(--mb-500); border-radius: 12px; }
+.bt-tabs__bar {
+  position: absolute; left: 0; top: 0; height: 1px; width: 77px;
+  background: var(--bg-white); border-radius: 12px;
+  transition: left .2s ease, width .2s ease;
+}
+
+/* ---------- Horizontal chip scroller ---------- */
+.bt-chips { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.bt-chips::-webkit-scrollbar { display: none; }
+.bt-chips .chip { box-shadow: none; gap: 4px; }
+.bt-chips .chip img { width: 14px; height: 14px; flex: none; }
+
+/* ---------- Row header with "View All" ---------- */
+.bt-rowhead { display: flex; gap: 16px; align-items: center; }
+.bt-rowhead > p { flex: 1 0 0; min-width: 1px; }
+.bt-viewall {
+  display: flex; gap: 2px; align-items: center; flex: none;
+  padding: 4px 4px 4px 6px; border-radius: var(--r-default);
+  font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-info); white-space: nowrap;
+}
+
+/* ---------- Idea / product card ---------- */
+.bt-card {
+  border: 1px solid var(--bt-sky); border-radius: var(--r-2xl);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 16px;
+}
+.bt-card__top { display: flex; flex-direction: column; gap: 8px; }
+.bt-card__top--tight { gap: 4px; }
+.bt-card__name { display: flex; gap: 8px; align-items: center; }
+.bt-card__name > p { flex: 1 0 0; min-width: 1px; font-size: 16px; line-height: 24px; font-weight: 700; }
+.bt-chg {
+  flex: none; padding: 2px 6px; border-radius: var(--r-default);
+  background: var(--bt-green-200); color: var(--bt-buy);
+  font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap;
+}
+.bt-chg--down { background: var(--red-200); color: var(--bt-red); }
+.bt-card__desc {
+  font-size: 14px; line-height: 20px; height: 40px; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.bt-card__sub { display: flex; justify-content: space-between; align-items: flex-start; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.bt-card__sub span:first-child { color: var(--text-placeholder); }
+.bt-card__sub span:last-child { font-weight: 600; }
+.bt-card__foot { display: flex; align-items: center; justify-content: space-between; }
+.bt-meta { display: flex; gap: 4px; align-items: center; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.bt-meta__lev { width: 113px; display: flex; justify-content: space-between; align-items: center; }
+.bt-meta__lev b { font-weight: 600; }
+.bt-dot { width: 4px; height: 4px; border-radius: 12px; background: var(--mb-400); flex: none; }
+.bt-meter { width: 16px; height: 16px; flex: none; padding: 4px 1.336px 4.667px 1.333px; }
+.bt-meter img { width: 100%; height: 100%; }
+.bt-actions { display: flex; gap: 8px; align-items: center; }
+.bt-actions--full { width: 100%; }
+.bt-iconbtn {
+  width: 26px; height: 26px; flex: none; border: 1px solid var(--blue-soft); border-radius: var(--r-default);
+  display: flex; align-items: center; justify-content: center;
+}
+.bt-iconbtn img { width: 16px; height: 16px; }
+.bt-btn {
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  padding: 4px 6px; border-radius: var(--r-default);
+  font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; text-align: center;
+}
+.bt-btn--grad { background: var(--grad-ai); color: var(--text-white); }
+.bt-btn--fill { flex: 1 0 0; min-width: 1px; }
+.bt-btn--outline { width: 90px; flex: none; padding: 3px 5px 3px 3px; border: 1px solid var(--blue-soft); color: var(--blue-soft); }
+.bt-btn--outline img { width: 16px; height: 16px; }
+
+/* ---------- Ask YSinvest AI ---------- */
+.bt-ai { display: flex; gap: 8px; align-items: flex-start; }
+.bt-ai__body { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+.bt-ai__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.bt-ai__tags a {
+  display: flex; align-items: center; padding: 4px 8px; border-radius: var(--r-default);
+  box-shadow: inset 0 0 0 1px var(--bg-white); font-size: 12px; line-height: 16px; white-space: nowrap;
+}
+
+/* ---------- Interactive simulator ---------- */
+.bt-sim__pair { display: flex; gap: 16px; }
+.bt-pick {
+  flex: 1 0 0; min-width: 1px; height: 62px; padding: 8px 16px;
+  border: 1px solid var(--bg-white); border-radius: var(--r-xl);
+  display: flex; flex-direction: column; gap: 4px; text-align: center;
+}
+.bt-pick > p { font-size: 12px; line-height: 16px; }
+.bt-pick__val { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 16px; line-height: 24px; }
+.bt-pick__val b { font-weight: 700; }
+.bt-pos button { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--mb-200); }
+.bt-pos button.is-active { font-weight: 700; color: var(--bg-green); }
+.bt-pos button.is-active[data-pos="short"] { color: var(--bt-red); }
+
+.bt-exp {
+  border: 1px solid var(--bg-white); border-radius: var(--r-xl); padding: 16px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.bt-exp__row { display: flex; justify-content: space-between; align-items: stretch; }
+.bt-exp__row > p { font-size: 14px; line-height: 20px; align-self: center; white-space: nowrap; }
+.bt-exp__val {
+  border: 1px solid var(--bg-white); border-radius: var(--r-lg); padding: 4px 12px;
+  font-size: 16px; line-height: 24px; font-weight: 700; min-width: 109px; white-space: nowrap;
+}
+.bt-slider { display: flex; flex-direction: column; gap: 8px; }
+.bt-slider__track {
+  position: relative; height: 5px; border-radius: var(--r-full); background: #d9d9d9;
+  cursor: pointer; touch-action: none;
+}
+.bt-slider__track::before { /* larger hit area */
+  content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px;
+}
+.bt-slider__fill { position: absolute; left: 0; top: 0; height: 5px; width: 163px; border-radius: var(--r-full); background: var(--grad-ai); }
+.bt-slider__thumb { position: absolute; top: -10px; left: 151px; width: 24px; height: 24px; }
+.bt-slider__thumb img { width: 24px; height: 24px; }
+.bt-slider__range { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--text-placeholder); white-space: nowrap; }
+
+.bt-result {
+  background: var(--mb-500); border-radius: var(--r-2xl); padding: 16px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.bt-result__head { display: flex; gap: 4px; align-items: center; }
+.bt-result__head p:first-child { flex: 1 0 0; min-width: 1px; font-size: 14px; line-height: 20px; font-weight: 700; }
+.bt-result__head p:last-child { font-size: 18px; line-height: 28px; font-weight: 700; white-space: nowrap; }
+.bt-line { height: 0; position: relative; }
+.bt-line::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--mb-400); }
+.bt-pl { display: flex; flex-direction: column; }
+.bt-pl__row { display: flex; gap: 8px; align-items: center; height: 24px; }
+.bt-pl__if { width: 75px; flex: none; display: flex; gap: 4px; align-items: center; font-size: 12px; line-height: 16px; }
+.bt-pl__if span:first-child { width: 45px; flex: none; }
+.bt-pl__if span:last-child { font-weight: 600; white-space: nowrap; }
+.bt-pl__amt { width: 80px; flex: none; text-align: center; font-size: 16px; line-height: 24px; font-weight: 700; white-space: nowrap; }
+.bt-pl__ret { display: flex; gap: 4px; align-items: center; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.bt-pl__ret span:first-child { font-weight: 600; }
+.bt-up { color: var(--bg-green); }
+.bt-down { color: var(--bt-red); }
+
+/* ---------- Learning center ---------- */
+.bt-video { display: flex; gap: 12px; align-items: flex-start; }
+.bt-video__thumb { position: relative; width: 153px; height: 88px; flex: none; border-radius: 8px; overflow: hidden; }
+.bt-video__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bt-video__thumb::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.25); }
+.bt-video__dur {
+  position: absolute; right: 6px; bottom: 6px; z-index: 1; padding: 2px 4px; border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4); font-size: 12px; line-height: 18px; white-space: nowrap;
+}
+.bt-video__info { flex: 1 0 0; min-width: 1px; display: flex; gap: 6px; align-items: flex-start; }
+.bt-video__text { flex: 1 0 0; min-width: 1px; height: 88px; display: flex; flex-direction: column; gap: 4px; }
+.bt-video__title {
+  font-size: 16px; line-height: 24px; font-weight: 600; height: 48px; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.bt-video__meta { font-size: 12px; line-height: 18px; color: var(--mb-200); }
+
+/* ---------- 09: theme card variant ---------- */
+.bt-theme { width: auto; background: var(--mb-500); }
+.bt-theme .theme-row__line > .t-s2:first-child { flex: 1 0 0; min-width: 1px; }
+
+/* Panels toggled by proto.js tabs (inline display:contents must not beat [hidden]) */
+[data-panel][hidden] { display: none !important; }

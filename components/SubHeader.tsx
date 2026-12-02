@@ -1,0 +1,75 @@
+import ChipsScroll from "./ChipsScroll";
+
+/* Shared Sub Header (143px, fixed): status bar, "‹ Home" (→ Streaming), title, chip row.
+   Server-rendered, so it is in the very first frame of every screen. */
+const ICON = "/assets/icons/";
+
+export const SERVICE_TABS = [
+  ["home", "Home", "/screens/01-home"],
+  ["research", "Research", "/screens/07-research"],
+  ["block-trade", "Block Trade", "/screens/08-block-trade"],
+  ["yt-products", "YT Products", "/screens/09-yt-products"],
+  ["wealth", "Wealth", "/screens/10-wealth"],
+] as const;
+
+export type ServiceTab = (typeof SERVICE_TABS)[number][0] | "none";
+
+export function StatusBar() {
+  return (
+    <div className="status-bar">
+      <div className="status-bar__time">9:41</div>
+      <div className="status-bar__right">
+        <img decoding="sync" src={`${ICON}sb-signal.svg`} alt="" style={{ width: "16.5px", height: "10px" }} />
+        <img decoding="sync" src={`${ICON}sb-wifi.svg`} alt="" style={{ width: "14.053px", height: "10px" }} />
+        <img decoding="sync" src={`${ICON}sb-battery.svg`} alt="" style={{ width: "26.5px", height: "12px" }} />
+      </div>
+    </div>
+  );
+}
+
+export default function SubHeader({
+  active = "home",
+  title = "YUANTA Services",
+  back = "Home",
+  chipsScroll = 0,
+  noChips = false,
+}: {
+  active?: ServiceTab;
+  title?: string;
+  back?: string;
+  /** px to pre-scroll the chip row (Figma variants show it scrolled) */
+  chipsScroll?: number;
+  noChips?: boolean;
+}) {
+  return (
+    <header className="subheader">
+      <StatusBar />
+      <div className="subheader__nav">
+        {/* "‹ Home" always returns to the Streaming app (entry point of the flow) */}
+        <a className="subheader__back" href="/screens/00-streaming">
+          <img decoding="sync" className="ico ico-20" src={`${ICON}caret-left-blue.svg`} alt="" />
+          <span>{back}</span>
+        </a>
+        <div className="subheader__title">{title}</div>
+        <div className="subheader__back subheader__back--ghost" aria-hidden="true">
+          <img decoding="sync" className="ico ico-20" src={`${ICON}caret-left-hidden.svg`} alt="" />
+          <span>{back}</span>
+        </div>
+      </div>
+      {!noChips && (
+        <div className="subheader__chips-row">
+          <div className="ys-logo">
+            <img decoding="sync" src="/assets/img/yuanta-services-icon.png" alt="YUANTA Services" />
+          </div>
+          <ChipsScroll scroll={chipsScroll}>
+            {SERVICE_TABS.map(([key, label, href]) => (
+              <a key={key} className={`chip${key === active ? " is-active" : ""}`} href={href}>
+                {label}
+              </a>
+            ))}
+          </ChipsScroll>
+        </div>
+      )}
+    </header>
+  );
+}

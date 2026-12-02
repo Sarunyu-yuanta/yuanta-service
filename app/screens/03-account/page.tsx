@@ -1,0 +1,169 @@
+import "@/styles/screen-03.css";
+import SubHeader from "@/components/SubHeader";
+import BottomBar from "@/components/BottomBar";
+import type { Metadata } from "next";
+
+// Generated from legacy/screens/03-account.html · Figma 6103:94108
+export const metadata: Metadata = { title: "Account" };
+
+export default function Page() {
+  return (
+    <>
+      <SubHeader active="none" />
+      <main className="frame frame--sub ac-frame">
+        {" "}
+        <div className="ac-top">
+          {" "}
+          {/* Profile header */}{" "}
+          <section className="ac-hero">
+            {" "}
+            <div className="ac-avatar">
+              <img src="/assets/icons/avatar-74.svg" alt="" />
+              <span>{"A"}</span>
+            </div>{" "}
+            <div className="ac-profile">
+              {" "}
+              <div className="ac-profile__name">
+                {" "}
+                <p className="t-h5 ellipsis">{"Anuphan Ratchadamri"}</p>{" "}
+                <p className="t-cap ellipsis">{"รหัสลูกค้า: 601375"}</p>{" "}
+              </div>{" "}
+              <div style={{ display: "flex" } as React.CSSProperties}>
+                {" "}
+                <span className="ac-badge">
+                  <span className="ac-badge__ico">
+                    <img src="/assets/icons/badge-hnwi.svg" alt="" />
+                  </span>
+                  {"HNWI"}
+                </span>{" "}
+              </div>{" "}
+            </div>{" "}
+            <div className="ac-count">
+              {" "}
+              <p className="t-lg">{"2"}</p>
+              <p className="t-cap">{"Request"}</p> <span className="ac-count__new">{"N"}</span>{" "}
+            </div>{" "}
+            <div className="ac-count">
+              <p className="t-lg">{"0"}</p>
+              <p className="t-cap">{"Following"}</p>
+            </div>{" "}
+            <div className="ac-count">
+              <p className="t-lg">{"0"}</p>
+              <p className="t-cap">{"Bookmarked"}</p>
+            </div>{" "}
+            <div className="ac-count">
+              <p className="t-lg">{"0"}</p>
+              <p className="t-cap">{"Reactions"}</p>
+            </div>{" "}
+          </section>{" "}
+          {/* Cash card + menus */}{" "}
+          <section className="ac-wallet">
+            {" "}
+            <div className="ac-cash">
+              {" "}
+              <div className="ac-cash__texture">
+                <div>
+                  <img src="/assets/img/texture-silk.png" alt="" />
+                </div>
+              </div>{" "}
+              <div className="ac-cash__head">
+                {" "}
+                <p className="t-cap ac-label">{"Available Cash (THB)"}</p>{" "}
+                <p className="ac-cash__value t-grad">{"1,245,600.00"}</p>{" "}
+              </div>{" "}
+              <div className="ac-line ac-line--soft"></div>{" "}
+              <div className="ac-cash__cols">
+                {" "}
+                <div className="ac-cash__col">
+                  <p className="t-cap ac-label">{"Buying Power"}</p>
+                  <p className="t-s2" style={{ color: "var(--text-title)" } as React.CSSProperties}>
+                    {"1,245,600.00"}
+                  </p>
+                </div>{" "}
+                <div className="ac-cash__col">
+                  <p className="t-cap ac-label">{"Pending Settlement"}</p>
+                  <p className="t-s2" style={{ color: "#9f0712" } as React.CSSProperties}>
+                    {"- 12,400.00"}
+                  </p>
+                </div>{" "}
+              </div>{" "}
+            </div>{" "}
+            <div className="ac-menus">
+              {" "}
+              <div className="menu">
+                {" "}
+                <span className="menu__icon">
+                  <img src="/assets/icons/wallet-plus.svg" alt="" />
+                </span>{" "}
+                <span className="menu__label">{"Deposit"}</span>{" "}
+              </div>{" "}
+              <div className="menu">
+                {" "}
+                <span className="menu__icon">
+                  <img src="/assets/icons/arrow-fat-line-up.svg" alt="" />
+                </span>{" "}
+                <span className="menu__label">{"Withdraw"}</span>{" "}
+              </div>{" "}
+              <div className="menu">
+                {" "}
+                <span className="menu__icon">
+                  <img src="/assets/icons/arrow-square-right.svg" alt="" />
+                </span>{" "}
+                <span className="menu__label">{"Transfer"}</span>{" "}
+              </div>{" "}
+              <a className="menu" href="/screens/04-explore-transactions" data-nav="">
+                {" "}
+                <span className="menu__icon stroke-in">
+                  <img src="/assets/icons/dots-nine.svg" alt="" />
+                </span>{" "}
+                <span className="menu__label">{"More"}</span>{" "}
+              </a>{" "}
+            </div>{" "}
+          </section>{" "}
+        </div>{" "}
+        {/* Account Management / Other */}{" "}
+        <section className="ac-lists">
+          {" "}
+          <div className="ac-line"></div> <p className="t-s2">{"Account Management"}</p>{" "}
+          <a className="ac-item" href="#">
+            {" "}
+            <span className="ac-item__title">
+              <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
+              <span className="t-b2 ellipsis">{"Personal Information"}</span>
+            </span>{" "}
+            <img className="ico ico-20" src="/assets/icons/03-caret-right.svg" alt="" />{" "}
+          </a>{" "}
+          <a className="ac-item" href="#">
+            {" "}
+            <span className="ac-item__title">
+              <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
+              <span className="t-b2 ellipsis">{"Suitability Assessment"}</span>
+            </span>{" "}
+            <span className="ac-item__end">
+              <span className="ac-alert">{"Needs Update"}</span>
+              <img className="ico ico-20" src="/assets/icons/03-caret-right.svg" alt="" />
+            </span>{" "}
+          </a>{" "}
+          <div className="ac-line"></div> <p className="t-s2">{"Other"}</p>{" "}
+          <a className="ac-item" href="#">
+            {" "}
+            <span className="ac-item__title">
+              <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
+              <span className="t-b2 ellipsis">{"Yuanta Rewards & Privileges"}</span>
+            </span>{" "}
+            <img className="ico ico-20" src="/assets/icons/03-caret-right.svg" alt="" />{" "}
+          </a>{" "}
+          <a className="ac-item" href="#">
+            {" "}
+            <span className="ac-item__title">
+              <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
+              <span className="t-b2 ellipsis">{"Tools & Services"}</span>
+            </span>{" "}
+            <img className="ico ico-20" src="/assets/icons/03-caret-right.svg" alt="" />{" "}
+          </a>{" "}
+        </section>{" "}
+      </main>
+      <BottomBar />
+    </>
+  );
+}

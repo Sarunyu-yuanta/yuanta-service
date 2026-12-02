@@ -1,0 +1,58 @@
+/* ===== 04/05/06 Explore Services bottom sheet (Figma 6196:97295 / 6196:97995 / 6196:98355) =====
+   Background = the 03 Account screen (reuses screen-03.css markup), frame fixed to 375×812.
+   Scrim: y 91 → 732 (status bar + nav row and tab bar stay undimmed). Sheet: y 91 → 634. */
+.ex-frame { height: 812px; padding-bottom: 0; overflow: hidden; }
+
+.ex-scrim {
+  position: fixed; top: 91px; left: 50%; transform: translateX(-50%); z-index: 30;
+  width: 375px; height: 641px; padding-bottom: 50px;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex; align-items: flex-start;
+}
+.ex-sheet {
+  width: 375px; height: 543px; flex: none;
+  padding: 24px; display: flex; flex-direction: column; gap: 16px;
+  background: var(--bg-app);
+  filter: drop-shadow(-5px 0 5px rgba(0, 0, 0, 0.25));
+}
+
+/* Title row + tabs */
+.ex-head { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.ex-head__row { display: flex; align-items: center; justify-content: space-between; }
+.ex-close { width: 20px; height: 20px; flex: none; }
+.ex-close img { width: 20px; height: 20px; }
+
+.ex-tabs { width: 327px; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.ex-tabs::-webkit-scrollbar { display: none; }
+.ex-tab {
+  flex: none; min-width: 80px; padding: var(--sp-2) var(--sp-2_5);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 -1.5px 0 var(--mb-400); /* Figma bottom stroke drawn inside the 36px tab */
+  font-size: 14px; line-height: 20px; font-weight: 400; color: var(--mb-400);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ex-tab.is-active { font-weight: 700; color: #51a2ff; box-shadow: inset 0 -1.5px 0 #51a2ff; }
+.ex-tab--fill { flex: 1 0 0; color: transparent; font-weight: 700; }
+
+/* Menu grid (4 cols, 16 gap) */
+.ex-grid { width: 327px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ex-menu { min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.ex-menu__icon {
+  width: 44px; height: 44px; flex: none; padding: 6px; border-radius: var(--r-xl);
+  background: var(--mb-500); display: flex; align-items: center; justify-content: center;
+}
+.ex-ico { position: relative; width: 32px; height: 32px; flex: none; }
+.ex-ico > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+/* Icons whose SVG is only the inner group: wrapper positioned with the Figma inset (inline style) */
+.ex-ico__in { position: absolute; }
+.ex-ico__in > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.ex-ico__in--clip { overflow: hidden; }
+.ex-ico__in--clip > .ex-ico__in { position: absolute; }
+.ex-menu__label {
+  width: 100%; text-align: center; font-size: 14px; line-height: 20px; color: var(--text-white);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  overflow-wrap: anywhere;
+}
+/* Thai labels: Figma wraps them per character; those break points are reproduced with <br> in the markup. */
+/* Second line truncated per character ("Auto Tra…") like Figma, instead of dropping the whole word. */
+.ex-1l { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,341 @@
+/* Shared components for all YUANTA Services screens */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+/* No visible page scrollbar (like a phone). Otherwise pages taller than the window get a
+   classic scrollbar and shorter ones don't, so the centred 375px layout jumps sideways
+   between screens. Wheel / trackpad / touch scrolling still work. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body {
+  background: var(--bg-app);
+  color: var(--text-white);
+  font-family: var(--font-thai);
+  font-size: var(--size-sm);
+  line-height: var(--lh-5);
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "wdth" 100;
+}
+p, h1, h2, h3, ul, li { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; cursor: pointer; }
+img { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* NOTE: Figma strokes are drawn INSIDE the box. For auto-height boxes use
+   `box-shadow: inset 0 0 0 1px <color>` (class .stroke-in) instead of border so sizes match Figma. */
+.stroke-in { box-shadow: inset 0 0 0 1px var(--stroke, var(--border-default)); }
+
+/* ---------- Frame (one Figma frame = one page, 375 wide) ---------- */
+.frame {
+  position: relative;
+  width: 375px;
+  margin: 0 auto;
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+.frame--sub { padding-top: 143px; padding-bottom: 152px; } /* sub-header + AI bar/tab bar */
+
+/* ---------- Typography helpers ---------- */
+.t-h5 { font-size: var(--size-xl); line-height: var(--lh-8); font-weight: 700; }
+.t-s1 { font-size: var(--size-base); line-height: var(--lh-6); font-weight: 600; }
+.t-s1b { font-size: var(--size-base); line-height: var(--lh-6); font-weight: 700; }
+.t-s2 { font-size: var(--size-sm); line-height: var(--lh-5); font-weight: 700; }
+.t-b2 { font-size: var(--size-sm); line-height: var(--lh-5); font-weight: 400; }
+.t-cap { font-size: var(--size-xs); line-height: var(--lh-4); font-weight: 400; }
+.t-desc { font-size: var(--size-xxs); line-height: var(--lh-3); font-weight: 600; }
+.t-lg { font-size: var(--size-lg); line-height: var(--lh-7); font-weight: 700; }
+.t-grad { background: var(--grad-ai); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.c-mb100 { color: var(--mb-100); } .c-mb200 { color: var(--mb-200); } .c-mb300 { color: var(--mb-300); }
+.c-ph { color: var(--text-placeholder); } .c-green { color: var(--bg-green); } .c-red { color: var(--red-600); }
+.c-link { color: var(--text-link); } .c-blue200 { color: var(--blue-200); }
+.nowrap { white-space: nowrap; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ico { flex: none; display: block; }
+.ico-12 { width: 12px; height: 12px; } .ico-16 { width: 16px; height: 16px; }
+.ico-18 { width: 18px; height: 18px; } .ico-20 { width: 20px; height: 20px; }
+.ico-24 { width: 24px; height: 24px; }
+
+/* ---------- Status bar (51px) ---------- */
+.status-bar {
+  height: 51px; width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+}
+.status-bar__time {
+  padding: 0 12px;
+  font-family: var(--font-sf); font-weight: 600; font-size: 15px; line-height: 20px;
+  letter-spacing: -0.5px; color: var(--text-white);
+}
+.status-bar__right { display: flex; gap: 4px; align-items: center; height: 12px; }
+
+/* ---------- Sub header (143px, fixed) ---------- */
+.subheader {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  width: 375px; z-index: 20;
+  display: flex; flex-direction: column; align-items: center;
+  background: radial-gradient(124.89px 201.8px at 187.5px -58.8px,
+    #1b3c62 0%, #1f4471 44.928%, #1a334e 72.464%, #14212a 100%);
+}
+.subheader__nav {
+  width: 100%; display: flex; gap: 8px; align-items: center; justify-content: center;
+  padding: 8px var(--padding);
+}
+.subheader__back { display: flex; gap: 4px; align-items: center; flex: none; }
+.subheader__back span { font-size: 14px; line-height: 20px; color: var(--text-link); }
+.subheader__back--ghost span { color: transparent; }
+.subheader__title { flex: 1 0 0; min-width: 1px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 600; }
+.subheader__chips-row {
+  width: 375px; background: var(--bg-app);
+  padding: 16px 16px 8px;
+  display: flex; gap: 16px; align-items: center;
+}
+.ys-logo {
+  width: 24px; height: 24px; flex: none; overflow: hidden; position: relative;
+}
+.ys-logo img { position: absolute; height: 100%; width: 467.5%; max-width: none; left: -0.42%; top: 0; }
+.chips { flex: 1 0 0; min-width: 1px; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+
+/* ---------- Chip ---------- */
+.chip {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  /* Figma 10px; +0.4px compensates browser text width so chip widths match Figma (55/72/86/87/60) */
+  padding: var(--sp-1_5) 10.4px;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--border-default); /* Figma inside stroke */
+  font-size: 12px; line-height: 16px; color: var(--mb-200); white-space: nowrap;
+}
+.chip.is-active { background: var(--bg-brand-primary); box-shadow: none; color: var(--text-white); }
+
+/* ---------- Tag ---------- */
+.tag {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: var(--sp-0_5) var(--sp-1_5); border-radius: var(--r-default);
+  background: var(--mb-500); font-size: 12px; line-height: 16px; color: var(--text-white); white-space: nowrap;
+  overflow: hidden;
+}
+.tag--grad { background: var(--grad-ai); }
+.tag--dark { background: var(--mb-900); }
+.tag--sm { font-size: 9px; line-height: 14px; font-weight: 600; color: var(--blue-200); }
+.tag--outline {
+  flex: 1 0 0; min-width: 1px; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3);
+  background: none; box-shadow: inset 0 0 0 1px var(--bg-white); font-size: 14px; line-height: 20px;
+}
+
+/* ---------- Plain link button (Read Full Brief / Discover More) ---------- */
+.btn-plain {
+  display: flex; gap: var(--sp-0_5); align-items: center; justify-content: center;
+  max-width: 343px; width: 100%;
+  padding: var(--sp-1) var(--sp-1_5) var(--sp-1) var(--sp-2);
+  border-radius: var(--r-md);
+  font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-info);
+}
+
+/* ---------- Section block (grid 4 cols, 16 gap) ---------- */
+.section {
+  width: 375px; padding: 24px 16px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.section--round { border-radius: var(--r-3xl) var(--r-3xl) 0 0; }
+.section-head { display: flex; flex-direction: column; gap: 4px; }
+.section-head__title { font-size: 16px; line-height: 24px; font-weight: 700; }
+
+/* ---------- List row (icon + title/desc + caret) ---------- */
+.row-link { display: flex; gap: 8px; align-items: center; width: 100%; }
+.row-link__body { flex: 1 0 0; min-width: 1px; display: flex; gap: 8px; align-items: flex-start; }
+.row-link__text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; }
+
+/* ---------- Menu tile (44px icon + label) ---------- */
+.menu {
+  width: 73.75px; height: 68px; flex: none;
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.menu__icon {
+  width: 44px; height: 44px; border-radius: var(--r-xl);
+  background: var(--mb-500); padding: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.menu__icon img { width: 32px; height: 32px; }
+.menu__label { width: 100%; text-align: center; font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Noti dot (Special/Noti) ---------- */
+.noti-dot { width: 14px; height: 14px; flex: none; position: relative; }
+.noti-dot::after {
+  content: ""; position: absolute; inset: 12.5%; border-radius: 24px;
+  background: var(--dot, var(--red-noti));
+}
+
+/* ---------- Bottom: AI ask bar + tab bar (152px, fixed) ---------- */
+.bottom {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 375px; z-index: 20; display: flex; flex-direction: column;
+}
+.askbar { background: var(--bg-app); padding: 16px; display: flex; gap: 8px; align-items: center; }
+.askbar__input {
+  flex: 1 0 0; min-width: 1px; height: 40px;
+  display: flex; gap: 8px; align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--mb-600); border: 1px solid var(--border-default); border-radius: var(--r-full);
+}
+.askbar__input input {
+  flex: 1 0 0; min-width: 1px; background: none; border: 0; outline: none;
+  font: inherit; font-size: 14px; line-height: 20px; color: var(--text-white); padding: 0;
+}
+.askbar__input input::placeholder { color: var(--text-disabled); }
+.askbar__actions { display: flex; gap: 12px; align-items: center; }
+.askbar__user {
+  width: 40px; height: 40px; flex: none; border-radius: var(--r-full);
+  background: var(--mb-500); border: 1px solid var(--border-default);
+  display: flex; align-items: center; justify-content: center;
+}
+/* App tab bar — code layer measured from the Figma bar: 6 × 60px items from x=7.5,
+   icon box top 9.5px, 12px label; active = white, inactive = #abb2ba. */
+.tabbar {
+  height: 80px; width: 375px; background: var(--bg-app);
+  display: flex; align-items: flex-start; padding: 0 7.5px;
+}
+.tabbar__item {
+  width: 60px; flex: none; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 9.5px; color: var(--tab-inactive, #abb2ba);
+}
+.tabbar__item.is-active { color: var(--text-white); }
+.tabbar__icon { width: 24px; height: 24px; display: block; }
+.tabbar__icon svg, .tabbar__icon img { display: block; width: 24px; height: 24px; }
+.tabbar__label {
+  margin-top: 0.5px; font-family: var(--font-sf); font-size: 11.6px; line-height: 16px;
+  font-weight: 500; letter-spacing: -0.1px; white-space: nowrap;
+}
+
+/* ---------- Bottom sheet (Explore Services) ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 30; }
+
+/* =====================================================================
+   Interaction states (hover / pressed / keyboard focus) for every clickable element.
+   Hover only applies on devices with a real pointer; layout never shifts.
+   ===================================================================== */
+:root {
+  --hover-tint: rgba(255, 255, 255, 0.08);   /* neutral surface tint */
+  --hover-tint-strong: rgba(255, 255, 255, 0.14);
+  --hover-blue-tint: rgba(43, 127, 255, 0.14); /* behind blue text buttons */
+  --hover-link: #5c9dff;                       /* lighter --text-link */
+  --hover-icon-box: #133a73;                   /* lighter --mb-500 */
+}
+a, button, label.askbar__input, .bt-pick, .tabbar__icon {
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease,
+              filter .15s ease, transform .1s ease, opacity .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; border-radius: 6px; }
+
+@media (hover: hover) {
+  /* Blue text buttons: Read Full Brief, Discover More, View All, Read Report */
+  .bt-viewall:hover, .rs-btn-xs:hover { background: var(--hover-blue-tint); color: var(--hover-link); }
+  /* .btn-plain spans the full 343px row in Figma, so no tint: lighter text + caret nudge */
+  .btn-plain:hover { color: var(--hover-link); }
+  .btn-plain img, .bt-viewall img, .rs-btn-xs img { transition: transform .15s ease; }
+  .btn-plain:hover img, .bt-viewall:hover img, .rs-btn-xs:hover img { transform: translateX(3px); }
+
+  /* Header back link + Streaming hotspot */
+  /* Back link: soft blue pill behind it + caret nudges left (no underline).
+     Pill is drawn with box-shadow so the 20px row height / layout never changes. */
+  /* One pseudo-element = one pill (no stacked translucent layers). */
+  .subheader__back:not(.subheader__back--ghost) { position: relative; }
+  .subheader__back:not(.subheader__back--ghost)::before {
+    content: ""; position: absolute; inset: -4px -10px -4px -6px; z-index: -1;
+    border-radius: var(--r-full); background: var(--hover-blue-tint);
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .subheader__back:not(.subheader__back--ghost) img { transition: transform .15s ease; }
+  .subheader__back:not(.subheader__back--ghost):hover::before { opacity: 1; }
+  .subheader__back:not(.subheader__back--ghost):hover span { color: var(--hover-link); }
+  .subheader__back:not(.subheader__back--ghost):hover img { transform: translateX(-2px); filter: brightness(1.3); }
+  .subheader__back:not(.subheader__back--ghost):active { opacity: .7; }
+  .services-hit { border-radius: 12px; }
+  .services-hit:hover { background: rgba(255, 255, 255, 0.07); }
+
+  /* Chips (sub header, filters) */
+  .chip:not(.is-active):hover { background: var(--hover-tint); color: var(--mb-100); }
+  .chip.is-active:hover { filter: brightness(1.12); }
+
+  /* Outline tags / suggestion chips */
+  .tag--outline:hover, .ai-chip:hover, .bt-ai__tags a:hover { background: var(--hover-tint); }
+
+  /* Icon tiles: Quick Actions, Account menu, Explore Services grid */
+  .menu:hover .menu__icon, .ex-menu:hover .ex-menu__icon { background: var(--hover-icon-box); }
+  .menu:hover .menu__label, .ex-menu:hover .ex-menu__label { color: var(--mb-100); }
+
+  /* List rows with caret: title turns link-blue, caret nudges right */
+  .row-link:hover .t-s2, .theme-row:hover .theme-row__line:first-child p:first-child { color: var(--hover-link); }
+  .row-link > img:last-child, .theme-row > img:last-child, .ac-item > img:last-child { transition: transform .15s ease; }
+  .row-link:hover > img:last-child, .theme-row:hover > img:last-child, .ac-item:hover > img:last-child { transform: translateX(3px); }
+  .ac-item:hover { background: var(--hover-tint); }
+
+  /* Cards */
+  .opp-card:hover { background: rgba(0, 161, 233, 0.08); box-shadow: inset 0 0 0 1px #3cc0f5; }
+
+  /* Block Trade buttons */
+  .bt-btn--grad:hover { filter: brightness(1.15); }
+  .bt-btn--outline:hover, .bt-iconbtn:hover { background: var(--hover-tint); }
+  .bt-pick:hover { background: var(--hover-tint); }
+  .bt-pos button:not(.is-active):hover { color: var(--text-white); }
+
+  /* Text tabs: Long/Short, DR19/DW19, Explore Services tabs */
+  .bt-tabs__row button:not(.is-active):hover { color: var(--mb-100); }
+  .ex-tab:hover { color: var(--mb-100) !important; }
+
+  /* Round icon buttons */
+  .askbar__user:hover, .ai-avatar:hover { filter: brightness(1.25); }
+  .ex-close { border-radius: 999px; }
+  .ex-close:hover { background: var(--hover-tint-strong); box-shadow: 0 0 0 4px var(--hover-tint-strong); }
+  .qb-feedback button { border-radius: 6px; }
+  .qb-feedback button:hover { background: var(--hover-tint-strong); box-shadow: 0 0 0 4px var(--hover-tint-strong); }
+
+  /* App tab bar */
+  .tabbar__item:not(.is-active):hover { color: var(--text-white); }
+  .tabbar__item:not(.is-active):hover .tabbar__icon img { filter: brightness(1.5); }
+
+  /* Ask bar */
+  .askbar__input:hover { box-shadow: inset 0 0 0 1px var(--mb-300); }
+  .askbar__actions img { cursor: pointer; }
+  .askbar__actions img:hover { filter: brightness(1.3); }
+}
+.askbar__input:focus-within { box-shadow: inset 0 0 0 1px var(--accent-blue); }
+
+/* Pressed feedback (touch + mouse) */
+.chip:active, .tag--outline:active, .ai-chip:active, .bt-ai__tags a:active,
+.menu:active .menu__icon, .ex-menu:active .ex-menu__icon, .opp-card:active, .bt-btn:active,
+.bt-iconbtn:active, .bt-pick:active, .askbar__user:active, .qb-feedback button:active,
+.ex-close:active, .bt-viewall:active, .rs-btn-xs:active, .tabbar__item:active .tabbar__icon { transform: scale(0.96); }
+.row-link:active, .theme-row:active, .ac-item:active, .btn-plain:active { opacity: 0.75; }
+
+/* =====================================================================
+   Page transitions (cross-document View Transitions, same origin).
+   Header + bottom bar are shared elements, so they stay put while only the
+   content changes. Browsers without support just navigate normally.
+   ===================================================================== */
+@view-transition { navigation: auto; }
+.subheader { view-transition-name: app-header; }
+.bottom { view-transition-name: app-bottom; }
+
+::view-transition-group(app-header),
+::view-transition-group(app-bottom) { animation-duration: .28s; }
+
+/* Default between screens. No cross-fade dip: the old screen stays fully opaque
+   underneath while the new one fades in on top (a cross-fade makes both half
+   transparent mid-way, which reads as a dark blink on this dark UI). */
+::view-transition-old(root) { animation: vt-hold .22s linear both; }
+::view-transition-new(root) { animation: vt-in .22s cubic-bezier(.2, .7, .2, 1) both; mix-blend-mode: normal; }
+@keyframes vt-hold { from, to { opacity: 1; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+/* Shared header / bottom bar: swap instantly instead of cross-fading identical pixels */
+::view-transition-old(app-header), ::view-transition-old(app-bottom) { animation: none; opacity: 0; }
+::view-transition-new(app-header), ::view-transition-new(app-bottom) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

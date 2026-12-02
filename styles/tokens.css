@@ -1,0 +1,67 @@
+/* Design tokens — mirrored from Figma variables (YSinvest UX/UI Improvement) */
+/* Fonts are self-hosted by next/font (app/layout.tsx) and exposed as --font-noto-thai / --font-inter. */
+
+:root {
+  /* Font */
+  --font-thai: var(--font-noto-thai), "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
+  --font-inter-stack: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-sf: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+  /* Size / line-height */
+  --size-xxs: 9px;  --lh-3: 14px;
+  --size-xs: 12px;  --lh-4: 16px;
+  --size-sm: 14px;  --lh-5: 20px;
+  --size-base: 16px; --lh-6: 24px;
+  --size-lg: 18px;  --lh-7: 28px;
+  --size-xl: 20px;  --lh-8: 30px;
+
+  /* Spacing */
+  --sp-0: 0; --sp-0_5: 2px; --sp-1: 4px; --sp-1_5: 6px; --sp-2: 8px; --sp-2_5: 10px;
+  --sp-3: 12px; --sp-3_5: 14px; --sp-4: 16px; --padding: 16px;
+
+  /* Radius */
+  --r-default: 4px; --r-md: 6px; --r-lg: 8px; --r-xl: 12px; --r-2xl: 16px; --r-3xl: 24px; --r-full: 999px;
+
+  /* Surface */
+  --bg-app: #101318;
+  --bg-white: #ffffff;
+  --bg-brand-primary: #0a6ee7;
+  --bg-green: #00c951;
+
+  /* Midnight Blue */
+  --mb-100: #b4bbc7; --mb-200: #8f9aac; --mb-300: #5c6c86; --mb-400: #3d506e;
+  --mb-500: #0c244a; --mb-600: #0b2143; --mb-900: #050f1f;
+
+  /* Text */
+  --text-white: #ffffff;
+  --text-title: #101828;
+  --text-placeholder: #99a1af;
+  --text-disabled: #99a1af;
+  --text-link: #2b7fff;
+  --text-info: #2b7fff;
+  --text-brand-strong: #074ea4;
+  --text-brand-secondary-strong: #8d3a01;
+  --icon-tertiary: #6a7282;
+  --icon-brand: #0a6ee7;
+
+  /* Visual / accent */
+  --brand-deep: #063f84;
+  --blue-deep: #193cb8;
+  --blue-soft: #bedbff;
+  --blue-200: #bedbff;
+  --accent-blue: #2b7fff;
+  --accent-orange: #ff8904;
+  --border-default: rgba(0, 0, 0, 0.1);
+  --border-soft: #e5e5e5;
+
+  /* Eucalyptus / Red / Yellow scales */
+  --euc-200: #cff4eb; --euc-400: #80e2cb; --euc-500: #59d9bb; --euc-600: #35d1ac;
+  --euc-700: #2db292; --euc-800: #26947a; --euc-900: #1e7762;
+  --red-200: #fad6da; --red-400: #f3949d; --red-600: #ec5564; --red-700: #c94855; --red-800: #a83c47;
+  --red-noti: #f5212d;
+  --yel-50: #fefce8; --yel-200: #fdefd2; --yel-300: #ffdf20; --yel-400: #fdc700; --yel-500: #f8c765;
+  --yel-600: #d08700; --yel-700: #a65f00; --yel-800: #894b00; --yel-900: #733e0a;
+
+  /* Gradients */
+  --grad-ai: linear-gradient(to right, #00a1e9, #004eba);
+}

@@ -1,0 +1,136 @@
+/* ===== 02 AI Assistant (Figma 6103:93981) ===== */
+/* Content block ends at y=971, bottom bar starts at 973 → 2px extra bottom space. */
+.ai-frame { padding-bottom: 154px; }
+
+.ai-chat {
+  width: 375px; padding: 24px 16px 16px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.ai-head { display: flex; flex-direction: column; justify-content: center; }
+.ai-head__sub { display: flex; gap: 4px; align-items: center; }
+
+.ai-msg { display: flex; gap: 8px; align-items: flex-start; width: 100%; }
+.ai-msg--user { padding-left: 32px; }
+.ai-msg__body { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+
+.ai-bubble { overflow: hidden; display: flex; flex-direction: column; width: 100%; }
+.ai-bubble--bot {
+  align-items: flex-end; justify-content: center; padding: var(--sp-4);
+  background: var(--grad-ai);
+  border-radius: var(--r-default) var(--r-2xl) var(--r-2xl) var(--r-3xl); /* tl tr br bl */
+}
+.ai-bubble--answer { gap: 16px; }
+/* Figma: text is 283 wide, right-aligned inside the 16px padding (sits 12px from the left edge) */
+.ai-bubble__text { width: 283px; flex: none; }
+.ai-bubble--user {
+  flex: 1 0 0; min-width: 1px; height: 60px;
+  flex-direction: row; align-items: center; justify-content: flex-end;
+  padding: var(--sp-2_5) var(--sp-4);
+  background: var(--mb-500);
+  border-radius: var(--r-2xl) var(--r-default) var(--r-3xl) var(--r-2xl); /* tl tr br bl */
+}
+.ai-bubble__q { flex: 1 0 0; min-width: 1px; font-size: 14px; line-height: 20px; font-weight: 500; }
+
+.ai-avatar {
+  position: relative; width: 24px; height: 24px; flex: none;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 50%;
+}
+.ai-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ai-avatar span {
+  position: absolute; left: 25%; right: 25%; top: 29.58%; bottom: 28.75%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-inter-stack); font-weight: 700; font-size: 14px; line-height: normal;
+  color: #0092b8; text-transform: uppercase; text-box: trim-both cap alphabetic;
+}
+
+.ai-opt { display: flex; gap: 8px; align-items: flex-start; width: 100%; }
+.ai-opt__num { width: 15px; flex: none; }
+.ai-opt__text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 2px; justify-content: center; }
+
+.ai-follow { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ai-chip {
+  display: flex; gap: var(--sp-2); align-items: center; justify-content: center;
+  padding: var(--sp-1) var(--sp-2); border-radius: var(--r-default);
+  box-shadow: inset 0 0 0 1px var(--bg-white); /* Figma inside stroke */
+  font-size: 12px; line-height: 16px; color: var(--text-white); white-space: nowrap;
+}
+.ai-chip img { width: 14px; height: 14px; flex: none; }
+
+/* ===== Conversation motion (js/screen-02.js) ===== */
+/* Elements waiting to be revealed by the timeline */
+.ai-wait { display: none !important; }
+
+/* Entrance: message rows / chips rise in */
+@keyframes ai-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ai-rise { animation: ai-rise .32s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* "AI is typing" bubble: same shape/gradient as the bot bubble, 3 bouncing dots */
+.ai-typing {
+  display: inline-flex; gap: 5px; align-items: center; height: 40px; padding: 0 16px;
+  background: var(--grad-ai);
+  border-radius: var(--r-default) var(--r-2xl) var(--r-2xl) var(--r-3xl);
+}
+.ai-typing i {
+  width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .9);
+  animation: ai-dot 1.1s infinite ease-in-out;
+}
+.ai-typing i:nth-child(2) { animation-delay: .15s; }
+.ai-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ai-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.ai-typing-label { font-size: 12px; line-height: 16px; color: var(--mb-200); margin-top: 6px; }
+
+/* Streaming caret */
+.ai-caret {
+  display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em;
+  background: currentColor; border-radius: 1px; animation: ai-blink .9s steps(1) infinite;
+}
+@keyframes ai-blink { 50% { opacity: 0; } }
+
+/* Bubbles created at runtime (variable length) */
+/* User bubbles sent at runtime hug their text (right-aligned next to the avatar),
+   growing up to the full Figma row width before wrapping. */
+.ai-msg--user:has(.ai-bubble--auto) { justify-content: flex-end; }
+.ai-bubble--user.ai-bubble--auto {
+  flex: 0 1 auto; width: auto; max-width: 100%;
+  height: auto; min-height: 40px;
+}
+.ai-bubble--user.ai-bubble--auto .ai-bubble__q { flex: 0 1 auto; overflow-wrap: anywhere; }
+/* Bot replies at runtime: also hug short text, max = full bubble width */
+.ai-bubble--bot.ai-bubble--auto { width: fit-content; max-width: 100%; align-items: flex-start; }
+.ai-bubble--bot.ai-bubble--auto .ai-bubble__text { width: auto; }
+
+/* Avatar logo pulse while the bot is thinking */
+@keyframes ai-think { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.ai-msg.is-thinking > img { animation: ai-think 1.1s ease-in-out infinite; }
+
+/* Send button feedback when the demo "sends" the question */
+@keyframes ai-send { 0% { transform: none; } 40% { transform: translate(3px, -3px) scale(1.15); } 100% { transform: none; } }
+.askbar__actions img.is-sending { animation: ai-send .35s ease; }
+
+.ai-chip[disabled] { opacity: .45; cursor: default; }
+
+/* ===== Entering the Chat screen =====
+   Scoped with html:has(.ai-chat) so it only applies when the NEW page is the chat,
+   even if Next.js merges this stylesheet into a shared CSS chunk.
+   Previous screen sinks back and dims; chat rises from the ask bar like a sheet. */
+html:has(.ai-chat)::view-transition-old(root) { animation: vt-chat-out .36s cubic-bezier(.4, 0, .2, 1) both; }
+html:has(.ai-chat)::view-transition-new(root) { animation: vt-chat-in .36s cubic-bezier(.16, .84, .24, 1) both; mix-blend-mode: normal; }
+/* old screen stays opaque (only recedes + dims) so there is never a see-through moment */
+@keyframes vt-chat-out { to { transform: scale(.97); filter: brightness(.55); } }
+@keyframes vt-chat-in { from { opacity: 0; transform: translateY(40px); } 45% { opacity: 1; } }
+/* the ask bar is the anchor of the transition: it stays perfectly still */
+html:has(.ai-chat)::view-transition-group(app-bottom) { animation: none; }
+html:has(.ai-chat)::view-transition-old(app-bottom) { display: none; }
+html:has(.ai-chat)::view-transition-new(app-bottom) { animation: none; }
+
+/* No View Transitions support: soft fade-in on load instead */
+@supports not (view-transition-name: a) {
+  .ai-frame { animation: vt-chat-in .42s cubic-bezier(.16, .84, .24, 1) both; }
+}
+
+/* Server-rendered hidden: the conversation stays hidden until lib/chat.ts takes over
+   (it removes [data-intro]); avoids a flash of the static Figma conversation. */
+.ai-chat[data-intro] > .ai-msg { display: none; }
