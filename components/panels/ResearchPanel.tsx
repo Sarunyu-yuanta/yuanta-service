@@ -219,6 +219,7 @@ export default function ResearchPanel() {
             <span className="is-active"></span>
             <span></span>
             <span></span>
+            <span></span>
           </div>{" "}
         </section>{" "}
         {/* Company (6243:7323) */}{" "}

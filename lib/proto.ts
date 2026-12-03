@@ -35,8 +35,12 @@ export function initDots(root: ParentNode): () => void {
   root.querySelectorAll<HTMLElement>("[data-dots-for]").forEach((dots) => {
     const sc = document.getElementById(dots.dataset.dotsFor!);
     if (!sc) return;
-    const spans = [...dots.children];
+    // One dot per card: keep the count in step with the carousel's items.
+    const n = sc.children.length;
+    while (dots.children.length < n) dots.append(document.createElement("span"));
+    while (dots.children.length > n) dots.lastElementChild!.remove();
     const onScroll = () => {
+      const spans = [...dots.children]; // read live, so added/removed dots are always counted
       const max = sc.scrollWidth - sc.clientWidth;
       const idx = max > 0 ? Math.round((sc.scrollLeft / max) * (spans.length - 1)) : 0;
       spans.forEach((s, i) => s.classList.toggle("is-active", i === idx));
