@@ -2,8 +2,11 @@
    On open: AI thinks → types the welcome → suggestion chips appear → input is focused.
    Each message the user sends (ask bar or chip) gets a thinking state + streamed reply.
    Wealth / risk questions get the Figma answer (2 options + follow-ups).
-   ?static=1 (dev /compare) or prefers-reduced-motion shows the full Figma conversation.
-   The server renders .ai-chat[data-intro] (messages hidden) so nothing flashes before this runs. */
+   ?static=1 (/dev/compare) or prefers-reduced-motion shows the full Figma conversation.
+   The server renders .ai-chat[data-intro] (messages hidden) so nothing flashes before this runs.
+   The chat is one panel of the one-page app (components/app/YuantaApp): it starts the first
+   time the panel shows and keeps its conversation while other panels are showing. Its global
+   handlers only act while the chat panel is the one on screen. */
 
 declare global {
   interface Window { __vtDone?: Promise<void> }
@@ -22,6 +25,16 @@ const FALLBACK = `<p class="t-b2 ai-bubble__text">Thanks for your question! In t
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string);
 
+/* A question to ask as soon as the chat can (a link with ?q= opened it, or it is busy). */
+let queued: string | null = null;
+let askNow: ((text: string) => void) | null = null;
+export function askChat(text: string) {
+  if (askNow) askNow(text);
+  else queued = text;
+}
+
+const chatShown = () => document.documentElement.dataset.ysPanel === "chat";
+
 export function initChat(): () => void {
   const params = new URLSearchParams(location.search);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,12 +49,12 @@ export function initChat(): () => void {
   let busy = false;
   let userScrolled = false;
   let alive = true;
-  const onUserScroll = () => (userScrolled = true);
+  const onUserScroll = () => { if (chatShown()) userScrolled = true; };
   addEventListener("wheel", onUserScroll, { passive: true });
   addEventListener("touchmove", onUserScroll, { passive: true });
 
   function follow() {
-    if (userScrolled) return;
+    if (userScrolled || !chatShown()) return;
     const target = document.documentElement.scrollHeight - innerHeight;
     if (target > scrollY + 2) scrollTo({ top: target, behavior: "smooth" });
   }
@@ -149,7 +162,7 @@ export function initChat(): () => void {
     const u = document.createElement("div");
     u.className = "ai-msg ai-msg--user ai-wait";
     u.innerHTML = `<div class="ai-bubble ai-bubble--user ai-bubble--auto"><p class="ai-bubble__q">${esc(text)}</p></div>
-      <a class="ai-avatar" href="/screens/03-account"><img src="/assets/icons/avatar-24.svg" alt=""><span>A</span></a>`;
+      <a class="ai-avatar" href="/yuanta-service?screen=03-account"><img src="/assets/icons/avatar-24.svg" alt=""><span>A</span></a>`;
     chat.append(u);
     return u;
   }
@@ -175,9 +188,18 @@ export function initChat(): () => void {
     await userTurn(addUser(text));
     await reply(text);
     setChips(true); busy = false;
+    next();
   }
 
+  /* Ask the waiting question, if any. */
+  function next() {
+    if (!alive || busy || !queued) return;
+    const q = queued; queued = null; ask(q);
+  }
+  askNow = (text) => { queued = text; next(); };
+
   const onClick = (e: MouseEvent) => {
+    if (!chatShown()) return;
     const t = e.target as HTMLElement;
     const chip = t.closest<HTMLElement>("[data-suggest]");
     if (chip) { e.preventDefault(); ask(chip.textContent || ""); return; }
@@ -187,6 +209,7 @@ export function initChat(): () => void {
     }
   };
   const onKey = (e: KeyboardEvent) => {
+    if (!chatShown()) return;
     const t = e.target as HTMLElement;
     if (t.matches?.("[data-ask]") && e.key === "Enter") {
       e.preventDefault(); e.stopImmediatePropagation();
@@ -201,7 +224,7 @@ export function initChat(): () => void {
     question.remove(); answer.remove();          // Figma sample Q&A → becomes a live reply
     greet.classList.add("ai-wait");
     const Q = (params.get("q") || "").trim();
-    if (Q) history.replaceState(null, "", location.pathname);
+    if (Q) { queued = queued || Q; history.replaceState(null, "", location.pathname); }
     chat.removeAttribute("data-intro");
     // Start once the page transition into chat has settled (recorded by the inline script).
     const vt = window.__vtDone || Promise.resolve();
@@ -211,8 +234,8 @@ export function initChat(): () => void {
       await sleep(150);
       await botTurn(greet, { think: 800 });
       setChips(true); busy = false;
-      input().focus({ preventScroll: true });
-      if (Q) ask(Q);
+      if (chatShown()) input().focus({ preventScroll: true });
+      next();
     });
   } else {
     chat.removeAttribute("data-intro");
@@ -220,6 +243,7 @@ export function initChat(): () => void {
 
   return () => {
     alive = false;
+    askNow = null;
     removeEventListener("wheel", onUserScroll);
     removeEventListener("touchmove", onUserScroll);
     document.removeEventListener("click", onClick, true);

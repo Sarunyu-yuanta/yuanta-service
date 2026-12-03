@@ -1,9 +1,10 @@
 import "@/styles/screen-00.css";
+import Link from "next/link";
 import TabBar from "@/components/TabBar";
 import type { Metadata } from "next";
 
-// Generated from legacy/screens/00-streaming.html · Figma 6103:93974
-export const metadata: Metadata = { title: "Streaming" };
+// "/" — Streaming, the entry to YUANTA Services. Generated from legacy/screens/00-streaming.html · Figma 6103:93974
+export const metadata: Metadata = { title: { absolute: "YSinvest · Streaming" } };
 
 export default function Page() {
   return (
@@ -17,13 +18,14 @@ export default function Page() {
         <div className="crop crop--menu">
           <img src="/assets/img/streaming-icons.png" alt="" />
         </div>{" "}
-        <a
+        {/* Client-side navigation (prefetched): entering YUANTA Services loads no page */}
+        <Link
           className="services-hit"
-          href="/screens/01-home"
+          href="/yuanta-service"
           data-nav=""
           title="YUANTA Services"
           aria-label="Open YUANTA Services"
-        ></a>{" "}
+        ></Link>{" "}
       </main>
       {/* Same fixed tab bar as every other screen (Figma crops it at y 753; pinned here for consistency) */}
       <footer className="tabs-only">

@@ -3,6 +3,7 @@ import "@/styles/components.css";
 import "@/styles/screens.css";
 import ProtoClient from "@/components/ProtoClient";
 
+// Layout of the prototype itself: "/" (Streaming) and "/yuanta-service" (the one-page app).
 // Screens are designed at 375px (iPhone frame in Figma). On a phone the 375px layout is
 // scaled to the full screen width; viewport-fit=cover lets it run edge to edge.
 export const viewport: Viewport = {

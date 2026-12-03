@@ -1,6 +1,6 @@
 /* Screens 08 Block Trade / 09 YT Products: tab underline, filter chips, margin simulator.
    (Tab panel switching itself is done by lib/proto.ts [data-tabs].) Ported 1:1. */
-export function initBlockTrade(): () => void {
+export function initBlockTrade(root: ParentNode = document): () => void {
   const offs: (() => void)[] = [];
   const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
     el.addEventListener(type, fn as EventListener);
@@ -8,7 +8,7 @@ export function initBlockTrade(): () => void {
   };
 
   // Underline follows the active text tab.
-  document.querySelectorAll<HTMLElement>(".bt-tabs").forEach((tabs) => {
+  root.querySelectorAll<HTMLElement>(".bt-tabs").forEach((tabs) => {
     const row = tabs.querySelector<HTMLElement>("[data-tabs]")!;
     const bar = tabs.querySelector<HTMLElement>(".bt-tabs__bar")!;
     on(row, "click", (e) => {
@@ -20,7 +20,7 @@ export function initBlockTrade(): () => void {
   });
 
   // Single-select chip rows.
-  document.querySelectorAll<HTMLElement>("[data-chip-group]").forEach((g) => {
+  root.querySelectorAll<HTMLElement>("[data-chip-group]").forEach((g) => {
     on(g, "click", (e) => {
       const c = (e.target as HTMLElement).closest(".chip");
       if (!c) return;
@@ -34,7 +34,7 @@ export function initBlockTrade(): () => void {
   });
 
   // ---- Interactive simulator (08 only) ----
-  const sim = document.querySelector<HTMLElement>("[data-sim]");
+  const sim = root.querySelector<HTMLElement>("[data-sim]");
   if (!sim) return () => offs.forEach((f) => f());
   const STOCKS: [string, number][] = [["AOT", 8.5], ["DELTA", 5.0], ["MINT", 6.0]];
   const MIN = 100000, MID = 1000000, MAX = 5000000, MID_POS = 163 / 309; // Figma: ฿1M sits at 163/309
@@ -73,7 +73,7 @@ export function initBlockTrade(): () => void {
 
   sim.querySelectorAll<HTMLElement>("[data-pos]").forEach((b) => on(b, "click", () => { state.short = b.dataset.pos === "short"; render(); }));
   on($("[data-sim-stock-cycle]"), "click", () => { state.stock = (state.stock + 1) % STOCKS.length; render(); });
-  document.querySelectorAll<HTMLElement>("[data-sim-stock]").forEach((b) => on(b, "click", () => {
+  root.querySelectorAll<HTMLElement>("[data-sim-stock]").forEach((b) => on(b, "click", () => {
     state.stock = Math.max(0, STOCKS.findIndex(([n]) => n === b.dataset.simStock));
     render();
     sim.scrollIntoView({ behavior: "smooth", block: "center" });

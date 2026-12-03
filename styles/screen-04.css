@@ -8,7 +8,16 @@
   width: 375px; bottom: var(--btm-h); /* dims the page between the top bars and the ask bar */
   background: rgba(0, 0, 0, 0.7);
   display: flex; align-items: flex-start;
+  /* Own view-transition layer: during the in-app panel switch the header (app-header) is lifted
+     above the page snapshot, and would cover the sheet's title row until the transition ends.
+     Named layers stack in paint order, so this one (z-index 30) stays above the header (20). */
+  view-transition-name: ex-sheet;
 }
+::view-transition-group(ex-sheet) { animation: none; }
+::view-transition-new(ex-sheet) { animation: ex-sheet-in .15s ease-out both; }
+::view-transition-old(ex-sheet) { animation: ex-sheet-out .12s ease-in both; }
+@keyframes ex-sheet-in { from { opacity: 0; } }
+@keyframes ex-sheet-out { to { opacity: 0; } }
 .ex-sheet {
   width: 375px; height: 543px; flex: none;
   padding: 24px; display: flex; flex-direction: column; gap: 16px;

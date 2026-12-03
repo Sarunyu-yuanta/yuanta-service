@@ -1,18 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { useAppNav } from "@/components/app/nav";
 
 export type ExploreTab = "transactions" | "document" | "other";
 
 const TABS: [ExploreTab, string, string][] = [
-  ["transactions", "Transactions", "/screens/04-explore-transactions"],
-  ["document", "Document", "/screens/05-explore-document"],
-  ["other", "Other", "/screens/06-explore-other"],
+  ["transactions", "Transactions", "/yuanta-service?screen=04-explore-transactions"],
+  ["document", "Document", "/yuanta-service?screen=05-explore-document"],
+  ["other", "Other", "/yuanta-service?screen=06-explore-other"],
 ];
 
 /* The Explore Services sheet. All three grids are rendered up front (icons already loaded)
    and the tabs switch between them in place: no page load, no page transition, no flash.
-   The URL follows the tab (replaceState) so a refresh / shared link opens the same tab. */
+   Like the rest of the app, the URL stays the same. It opens on the tab the link asked for. */
 export default function ExploreSheet({
   initial,
   grids,
@@ -20,16 +21,15 @@ export default function ExploreSheet({
   initial: ExploreTab;
   grids: Record<ExploreTab, React.ReactNode>;
 }) {
-  const [tab, setTab] = useState<ExploreTab>(initial);
+  const nav = useAppNav();
+  const [tab, setTab] = useState<ExploreTab>(nav?.exploreTab ?? initial);
   const [switched, setSwitched] = useState(false);
 
-  const select = (e: React.MouseEvent<HTMLAnchorElement>, key: ExploreTab, label: string, href: string) => {
+  const select = (e: React.MouseEvent<HTMLAnchorElement>, key: ExploreTab) => {
     e.preventDefault();
     if (key === tab) return;
     setTab(key);
     setSwitched(true);
-    window.history.replaceState(null, "", href);
-    document.title = `Explore Services · ${label} · YSinvest prototype`;
   };
 
   return (
@@ -38,7 +38,7 @@ export default function ExploreSheet({
         <div className="ex-head">
           <div className="ex-head__row">
             <p className="t-s1b nowrap">Explore Services</p>
-            <a className="ex-close" href="/screens/03-account" aria-label="Close">
+            <a className="ex-close" href="/yuanta-service?screen=03-account" aria-label="Close">
               <img src="/assets/icons/x.svg" alt="" />
             </a>
           </div>
@@ -53,7 +53,7 @@ export default function ExploreSheet({
                 aria-current={key === tab ? "page" : undefined}
                 // Figma (Document variant): the inactive "Other" tab is #737373
                 style={tab === "document" && key === "other" ? { color: "#737373" } : undefined}
-                onClick={(e) => select(e, key, label, href)}
+                onClick={(e) => select(e, key)}
               >
                 {label}
               </a>

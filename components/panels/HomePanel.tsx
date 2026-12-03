@@ -1,14 +1,9 @@
-import SubHeader from "@/components/SubHeader";
-import BottomBar from "@/components/BottomBar";
-import type { Metadata } from "next";
 
-// Generated from legacy/screens/01-home.html · Figma 6103:93687
-export const metadata: Metadata = { title: "Quick Brief While Away" };
+// Panel content (header + ask bar live in components/app/YuantaApp). Generated from legacy/screens/01-home.html · Figma 6103:93687
 
-export default function Page() {
+export default function HomePanel() {
   return (
     <>
-      <SubHeader active="home" />
       <main className="frame frame--sub">
         {" "}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" } as React.CSSProperties}>
@@ -152,7 +147,7 @@ export default function Page() {
                 <img className="ico ico-18" src="/assets/icons/copy.svg" alt="Copy" />
               </button>{" "}
             </div>{" "}
-            <a className="btn-plain" href="/screens/02-ai-assistant" data-nav="">
+            <a className="btn-plain" href="/yuanta-service?screen=02-ai-assistant" data-nav="">
               {"Read Full Brief "}
               <img className="ico ico-18" src="/assets/icons/caret-right-blue.svg" alt="" />
             </a>{" "}
@@ -170,14 +165,14 @@ export default function Page() {
               </div>{" "}
               <div className="qb-actions__menus">
                 {" "}
-                <a className="menu" href="/screens/04-explore-transactions" data-nav="">
+                <a className="menu" href="/yuanta-service?screen=04-explore-transactions" data-nav="">
                   {" "}
                   <span className="menu__icon">
                     <img src="/assets/icons/wallet-plus.svg" alt="" />
                   </span>{" "}
                   <span className="menu__label">{"Deposit"}</span>{" "}
                 </a>{" "}
-                <a className="menu" href="/screens/02-ai-assistant" data-nav="">
+                <a className="menu" href="/yuanta-service?screen=02-ai-assistant" data-nav="">
                   {" "}
                   <span
                     className="menu__icon"
@@ -187,7 +182,7 @@ export default function Page() {
                   </span>{" "}
                   <span className="menu__label">{"Ask AI"}</span>{" "}
                 </a>{" "}
-                <a className="menu" href="/screens/07-research" data-nav="">
+                <a className="menu" href="/yuanta-service?screen=07-research" data-nav="">
                   {" "}
                   <span
                     className="menu__icon"
@@ -197,7 +192,7 @@ export default function Page() {
                   </span>{" "}
                   <span className="menu__label">{"Research"}</span>{" "}
                 </a>{" "}
-                <a className="menu" href="/screens/10-wealth" data-nav="">
+                <a className="menu" href="/yuanta-service?screen=10-wealth" data-nav="">
                   {" "}
                   <span
                     className="menu__icon"
@@ -223,7 +218,7 @@ export default function Page() {
           </div>{" "}
           <div className="opp-scroller">
             {" "}
-            <a className="opp-card" href="/screens/07-research" data-nav="">
+            <a className="opp-card" href="/yuanta-service?screen=07-research" data-nav="">
               {" "}
               <div className="opp-card__text">
                 {" "}
@@ -238,7 +233,7 @@ export default function Page() {
                 <span className="tag">{"TOP"}</span>
               </div>{" "}
             </a>{" "}
-            <a className="opp-card" href="/screens/09-yt-products" data-nav="">
+            <a className="opp-card" href="/yuanta-service?screen=09-yt-products" data-nav="">
               {" "}
               <div className="opp-card__text">
                 {" "}
@@ -281,7 +276,7 @@ export default function Page() {
               </div>{" "}
             </div>{" "}
           </div>{" "}
-          <a className="row-link" href="/screens/08-block-trade" data-nav="">
+          <a className="row-link" href="/yuanta-service?screen=08-block-trade" data-nav="">
             {" "}
             <div className="row-link__body">
               {" "}
@@ -294,7 +289,7 @@ export default function Page() {
             </div>{" "}
             <img className="ico ico-18" src="/assets/icons/caret-right.svg" alt="" />{" "}
           </a>{" "}
-          <a className="row-link" href="/screens/08-block-trade" data-nav="">
+          <a className="row-link" href="/yuanta-service?screen=08-block-trade" data-nav="">
             {" "}
             <div className="row-link__body">
               {" "}
@@ -307,7 +302,7 @@ export default function Page() {
             </div>{" "}
             <img className="ico ico-18" src="/assets/icons/caret-right.svg" alt="" />{" "}
           </a>{" "}
-          <a className="btn-plain" href="/screens/08-block-trade" data-nav="">
+          <a className="btn-plain" href="/yuanta-service?screen=08-block-trade" data-nav="">
             {"Discover More "}
             <img className="ico ico-18" src="/assets/icons/caret-right-blue.svg" alt="" />
           </a>{" "}
@@ -326,7 +321,7 @@ export default function Page() {
             {" "}
             <div className="tag-grid__row">
               {" "}
-              <a className="tag tag--outline" href="/screens/10-wealth" data-nav="">
+              <a className="tag tag--outline" href="/yuanta-service?screen=10-wealth" data-nav="">
                 <img
                   className="ico ico-18"
                   src="/assets/icons/structured-products.svg"
@@ -335,7 +330,7 @@ export default function Page() {
                 />
                 {"Structured Notes"}
               </a>{" "}
-              <a className="tag tag--outline" href="/screens/10-wealth" data-nav="">
+              <a className="tag tag--outline" href="/yuanta-service?screen=10-wealth" data-nav="">
                 <img
                   className="ico ico-18"
                   src="/assets/icons/global.svg"
@@ -347,7 +342,7 @@ export default function Page() {
             </div>{" "}
             <div className="tag-grid__row">
               {" "}
-              <a className="tag tag--outline" href="/screens/10-wealth" data-nav="">
+              <a className="tag tag--outline" href="/yuanta-service?screen=10-wealth" data-nav="">
                 <img
                   className="ico ico-18"
                   src="/assets/icons/fund.svg"
@@ -356,7 +351,7 @@ export default function Page() {
                 />
                 {"Mutual Funds"}
               </a>{" "}
-              <a className="tag tag--outline" href="/screens/10-wealth" data-nav="">
+              <a className="tag tag--outline" href="/yuanta-service?screen=10-wealth" data-nav="">
                 <img
                   className="ico ico-18"
                   src="/assets/icons/margin.svg"
@@ -402,7 +397,7 @@ export default function Page() {
             {" "}
             <p className="t-s2">{"Trending Global Themes "}</p>{" "}
             <div className="divider" style={{ borderColor: "var(--mb-400)" } as React.CSSProperties}></div>{" "}
-            <a className="theme-row" href="/screens/09-yt-products" data-nav="">
+            <a className="theme-row" href="/yuanta-service?screen=09-yt-products" data-nav="">
               {" "}
               <div className="theme-row__body">
                 {" "}
@@ -428,7 +423,7 @@ export default function Page() {
               </div>{" "}
               <img className="ico ico-18" src="/assets/icons/caret-right.svg" alt="" />{" "}
             </a>{" "}
-            <a className="theme-row" href="/screens/09-yt-products" data-nav="">
+            <a className="theme-row" href="/yuanta-service?screen=09-yt-products" data-nav="">
               {" "}
               <div className="theme-row__body">
                 {" "}
@@ -455,7 +450,7 @@ export default function Page() {
               <img className="ico ico-18" src="/assets/icons/caret-right.svg" alt="" />{" "}
             </a>{" "}
           </div>{" "}
-          <a className="row-link" href="/screens/09-yt-products" data-nav="">
+          <a className="row-link" href="/yuanta-service?screen=09-yt-products" data-nav="">
             {" "}
             <div className="row-link__body">
               {" "}
@@ -468,13 +463,12 @@ export default function Page() {
             </div>{" "}
             <img className="ico ico-18" src="/assets/icons/caret-right.svg" alt="" />{" "}
           </a>{" "}
-          <a className="btn-plain" href="/screens/09-yt-products" data-nav="">
+          <a className="btn-plain" href="/yuanta-service?screen=09-yt-products" data-nav="">
             {"Discover More "}
             <img className="ico ico-18" src="/assets/icons/caret-right-blue.svg" alt="" />
           </a>{" "}
         </section>{" "}
       </main>
-      <BottomBar />
     </>
   );
 }

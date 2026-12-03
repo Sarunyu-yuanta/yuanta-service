@@ -1,7 +1,7 @@
 import ChipsScroll from "./ChipsScroll";
 
 /* Shared Sub Header (fixed): status bar, "‹ Home" (→ Streaming), title, chip row.
-   Server-rendered, so it is in the very first frame of every screen.
+   One instance for the whole app (components/app/YuantaApp); chip taps switch panel in place.
    SHOW_TOP_BARS = false hides the status-bar mock and the "‹ Home · YUANTA Services" row
    (header = chip row only, 52px; CSS var --hdr-h). Set it to true to bring them back (143px)
    and restore --hdr-h in styles/components.css. */
@@ -9,11 +9,11 @@ const SHOW_TOP_BARS = false;
 const ICON = "/assets/icons/";
 
 export const SERVICE_TABS = [
-  ["home", "Home", "/screens/01-home"],
-  ["research", "Research", "/screens/07-research"],
-  ["block-trade", "Block Trade", "/screens/08-block-trade"],
-  ["yt-products", "YT Products", "/screens/09-yt-products"],
-  ["wealth", "Wealth", "/screens/10-wealth"],
+  ["home", "Home", "/yuanta-service?screen=01-home"],
+  ["research", "Research", "/yuanta-service?screen=07-research"],
+  ["block-trade", "Block Trade", "/yuanta-service?screen=08-block-trade"],
+  ["yt-products", "YT Products", "/yuanta-service?screen=09-yt-products"],
+  ["wealth", "Wealth", "/yuanta-service?screen=10-wealth"],
 ] as const;
 
 export type ServiceTab = (typeof SERVICE_TABS)[number][0] | "none";
@@ -37,6 +37,7 @@ export default function SubHeader({
   back = "Home",
   chipsScroll = 0,
   noChips = false,
+  glideChips = true,
 }: {
   active?: ServiceTab;
   title?: string;
@@ -44,6 +45,8 @@ export default function SubHeader({
   /** px to pre-scroll the chip row (Figma variants show it scrolled) */
   chipsScroll?: number;
   noChips?: boolean;
+  /** animate the chip row to the active chip when it changes (in-app switches) */
+  glideChips?: boolean;
 }) {
   return (
     <header className="subheader">
@@ -51,7 +54,7 @@ export default function SubHeader({
       {SHOW_TOP_BARS && (
         <div className="subheader__nav">
           {/* "‹ Home" always returns to the Streaming app (entry point of the flow) */}
-          <a className="subheader__back" href="/screens/00-streaming">
+          <a className="subheader__back" href="/">
             <img decoding="sync" className="ico ico-20" src={`${ICON}caret-left-blue.svg`} alt="" />
             <span>{back}</span>
           </a>
@@ -67,7 +70,7 @@ export default function SubHeader({
           <div className="ys-logo">
             <img decoding="sync" src="/assets/img/yuanta-services-icon.png" alt="YUANTA Services" />
           </div>
-          <ChipsScroll scroll={chipsScroll}>
+          <ChipsScroll scroll={chipsScroll} active={active} glide={glideChips}>
             {SERVICE_TABS.map(([key, label, href]) => (
               <a key={key} className={`chip${key === active ? " is-active" : ""}`} href={href}>
                 {label}

@@ -37,7 +37,7 @@ const ICONS: Record<TabKey, React.ReactNode> = {
 };
 
 const TABS: [TabKey, string, string][] = [
-  ["home", "Home", "/screens/00-streaming"],
+  ["home", "Home", "/"],
   ["market", "Market", "#"],
   ["quote", "Quote", "#"],
   ["navi", "NAVI", "#"],

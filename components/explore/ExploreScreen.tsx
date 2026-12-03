@@ -1,16 +1,13 @@
 import "@/styles/screen-03.css";
 import "@/styles/screen-04.css";
-import SubHeader from "@/components/SubHeader";
-import BottomBar from "@/components/BottomBar";
 import ExploreSheet, { type ExploreTab } from "./ExploreSheet";
 import { TransactionsGrid, DocumentGrid, OtherGrid } from "./grids";
 
-/* Explore Services: 03 Account (dimmed) behind the sheet. The three tabs live in one page
-   and switch in place (no page load), so changing tab doesn't flash. */
+/* Explore Services panel: 03 Account (dimmed) behind the sheet. The three tabs live in one panel
+   and switch in place, so changing tab doesn't flash. Header + ask bar come from YuantaApp. */
 export default function ExploreScreen({ initial }: { initial: ExploreTab }) {
   return (
     <>
-      <SubHeader active="none" />
       <main className="frame frame--sub ac-frame ex-frame" aria-hidden="true">
         {" "}
         <div className="ac-top">
@@ -112,7 +109,7 @@ export default function ExploreScreen({ initial }: { initial: ExploreTab }) {
                 </span>{" "}
                 <span className="menu__label">{"Transfer"}</span>{" "}
               </div>{" "}
-              <a className="menu" href="/screens/04-explore-transactions" data-nav="">
+              <a className="menu" href="/yuanta-service?screen=04-explore-transactions" data-nav="">
                 {" "}
                 <span className="menu__icon stroke-in">
                   <img src="/assets/icons/dots-nine.svg" alt="" />
@@ -126,7 +123,7 @@ export default function ExploreScreen({ initial }: { initial: ExploreTab }) {
         <section className="ac-lists">
           {" "}
           <div className="ac-line"></div> <p className="t-s2">{"Account Management"}</p>{" "}
-          <a className="ac-item" href="/screens/03-account" data-nav="">
+          <a className="ac-item" href="/yuanta-service?screen=03-account" data-nav="">
             {" "}
             <span className="ac-item__title">
               <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
@@ -134,7 +131,7 @@ export default function ExploreScreen({ initial }: { initial: ExploreTab }) {
             </span>{" "}
             <img className="ico ico-20" src="/assets/icons/03-caret-right.svg" alt="" />{" "}
           </a>{" "}
-          <a className="ac-item" href="/screens/03-account" data-nav="">
+          <a className="ac-item" href="/yuanta-service?screen=03-account" data-nav="">
             {" "}
             <span className="ac-item__title">
               <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
@@ -146,7 +143,7 @@ export default function ExploreScreen({ initial }: { initial: ExploreTab }) {
             </span>{" "}
           </a>{" "}
           <div className="ac-line"></div> <p className="t-s2">{"Other"}</p>{" "}
-          <a className="ac-item" href="/screens/03-account" data-nav="">
+          <a className="ac-item" href="/yuanta-service?screen=03-account" data-nav="">
             {" "}
             <span className="ac-item__title">
               <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
@@ -154,7 +151,7 @@ export default function ExploreScreen({ initial }: { initial: ExploreTab }) {
             </span>{" "}
             <img className="ico ico-20" src="/assets/icons/03-caret-right.svg" alt="" />{" "}
           </a>{" "}
-          <a className="ac-item" href="/screens/03-account" data-nav="">
+          <a className="ac-item" href="/yuanta-service?screen=03-account" data-nav="">
             {" "}
             <span className="ac-item__title">
               <img className="ico ico-20" src="/assets/icons/credit-card.svg" alt="" />
@@ -164,7 +161,6 @@ export default function ExploreScreen({ initial }: { initial: ExploreTab }) {
           </a>{" "}
         </section>{" "}
       </main>
-      <BottomBar />
       <ExploreSheet
         initial={initial}
         grids={{ transactions: <TransactionsGrid />, document: <DocumentGrid />, other: <OtherGrid /> }}

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "YSinvest · YUANTA Services prototype",
     short_name: "YSinvest",
-    start_url: "/screens/00-streaming",
+    start_url: "/",
     display: "standalone",
     orientation: "portrait",
     background_color: "#101318",

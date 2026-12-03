@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { screenHref } from "@/components/app/routes";
 
-/* Prototype shell: screen list + 375×812 phone with the live screen in an iframe.
+/* /dev — prototype shell: screen list + 375×812 phone with the live screen in an iframe.
+   Screens open at their real URL: "/" (Streaming) or /yuanta-service?screen=<id>.
    Dev only: overlay the Figma reference render to check pixel alignment. */
 type Screen = [file: string, label: string, figma: string, height: number];
 const SCREENS: [string, Screen[]][] = [
@@ -21,29 +23,24 @@ const SCREENS: [string, Screen[]][] = [
   ]],
 ];
 const FLAT = SCREENS.flatMap(([, s]) => s);
+// Last screen viewed in this shell (written only by the shell).
+const LAST_KEY = "ys-shell-screen";
 
 export default function ShellClient({ showOverlay }: { showOverlay: boolean }) {
   const [idx, setIdx] = useState(0);
-  const [src, setSrc] = useState(`/screens/${FLAT[0][0]}`);
+  const [src, setSrc] = useState(screenHref(FLAT[0][0]));
   const [full, setFull] = useState(false);
   const [overlay, setOverlay] = useState(false);
   const [opacity, setOpacity] = useState(50);
   const restored = useRef(false);
 
-  // Restore the last viewed screen. On a phone there is no shell: open the prototype
-  // itself full-screen (like the real app) at the last viewed screen.
+  // Restore the last viewed screen.
   useEffect(() => {
     if (restored.current) return;
     restored.current = true;
-    if (matchMedia("(max-width: 640px)").matches) {
-      let last = "00-streaming";
-      try { last = localStorage.getItem("ys-screen") || last; } catch {}
-      location.replace(`/screens/${FLAT.some((s) => s[0] === last) ? last : "00-streaming"}`);
-      return;
-    }
     try {
-      const k = FLAT.findIndex((s) => s[0] === localStorage.getItem("ys-screen"));
-      if (k > 0) { setIdx(k); setSrc(`/screens/${FLAT[k][0]}`); }
+      const k = FLAT.findIndex((s) => s[0] === localStorage.getItem(LAST_KEY));
+      if (k > 0) { setIdx(k); setSrc(screenHref(FLAT[k][0])); }
     } catch {}
   }, []);
 
@@ -54,14 +51,18 @@ export default function ShellClient({ showOverlay }: { showOverlay: boolean }) {
       const k = FLAT.findIndex((s) => s[0] === e.data.file);
       if (k >= 0) {
         setIdx(k);
-        try { localStorage.setItem("ys-screen", FLAT[k][0]); } catch {}
+        try { localStorage.setItem(LAST_KEY, FLAT[k][0]); } catch {}
       }
     };
     addEventListener("message", onMsg);
     return () => removeEventListener("message", onMsg);
   }, []);
 
-  const go = (k: number) => { setIdx(k); setSrc(`/screens/${FLAT[k][0]}?t=${Date.now()}`); };
+  const go = (k: number) => {
+    setIdx(k);
+    const href = screenHref(FLAT[k][0]);
+    setSrc(`${href}${href.includes("?") ? "&" : "?"}t=${Date.now()}`);
+  };
   const cur = FLAT[idx];
 
   return (
@@ -100,7 +101,7 @@ export default function ShellClient({ showOverlay }: { showOverlay: boolean }) {
           <div className={`phone${full ? " full" : ""}`} style={full ? { height: cur[3] } : undefined}>
             <iframe src={src} title="Screen" />
             {showOverlay && (
-              <img className={`overlay${overlay ? " on" : ""}`} src={`/dev-ref/${cur[0]}.png`} alt="" style={{ opacity: opacity / 100 }} />
+              <img className={`overlay${overlay ? " on" : ""}`} src={`/dev/ref/${cur[0]}.png`} alt="" style={{ opacity: opacity / 100 }} />
             )}
           </div>
           <div className="meta">Figma {cur[2]} · 375×{cur[3]}</div>

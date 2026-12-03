@@ -1,18 +1,11 @@
 import "@/styles/screen-02.css";
-import SubHeader from "@/components/SubHeader";
-import BottomBar from "@/components/BottomBar";
 import ChatClient from "@/components/ChatClient";
-import { VT_PROBE } from "@/lib/chat";
-import type { Metadata } from "next";
 
-// Generated from legacy/screens/02-ai-assistant.html · Figma 6103:93981
-export const metadata: Metadata = { title: "YSinvest AI Assistant" };
+// Panel content (header + ask bar live in components/app/YuantaApp). Generated from legacy/screens/02-ai-assistant.html · Figma 6103:93981
 
-export default function Page() {
+export default function ChatPanel() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: VT_PROBE }} />
-      <SubHeader active="none" />
       <main className="frame frame--sub ai-frame">
         {" "}
         <div className="ai-chat" data-intro="">
@@ -62,7 +55,7 @@ export default function Page() {
               {" "}
               <p className="ai-bubble__q">{"What wealth products match a moderate risk profile right now?"}</p>{" "}
             </div>{" "}
-            <a className="ai-avatar" href="/screens/03-account" data-nav="">
+            <a className="ai-avatar" href="/yuanta-service?screen=03-account" data-nav="">
               <img src="/assets/icons/avatar-24.svg" alt="" />
               <span>{"A"}</span>
             </a>{" "}
@@ -119,7 +112,6 @@ export default function Page() {
           </div>{" "}
         </div>{" "}
       </main>
-      <BottomBar chat />
       <ChatClient />
     </>
   );

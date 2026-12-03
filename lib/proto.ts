@@ -1,9 +1,10 @@
 /* Prototype behaviour shared by all screens (event delegation, so it works on any markup):
    - [data-tabs]: simple tab groups → <div data-tabs><button data-tab="x"> … <section data-panel="x">
-     (scoped by the nearest [data-tabs-scope])
+     (scoped by the nearest [data-tabs-scope], else the app panel it sits in)
    - links/buttons to "#" are prototype no-ops
    - the dot indicators of horizontal carousels ([data-dots-for]) follow their scroll position
-   - tells the prototype shell (/, an iframe parent) which screen is showing */
+     (initDots: wired per app panel by components/app/YuantaApp)
+   The YUANTA Services app reports the showing panel to the prototype shell itself. */
 export function initProto(): () => void {
   const onClick = (e: MouseEvent) => {
     const t = e.target as HTMLElement;
@@ -14,14 +15,24 @@ export function initProto(): () => void {
     if (tab && !tab.hasAttribute("href")) {
       const group = tab.closest<HTMLElement>("[data-tabs]")!;
       group.querySelectorAll<HTMLElement>("[data-tab]").forEach((x) => x.classList.toggle("is-active", x === tab));
-      const scope = group.closest("[data-tabs-scope]") || document;
+      const scope = group.closest("[data-tabs-scope]") || group.closest("[data-panel-root]") || document.body;
       scope.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
     }
   };
   document.addEventListener("click", onClick);
 
+  // Streaming ("/") tells the /dev shell it is showing; the app reports its own panels.
+  if (window.parent !== window && location.pathname === "/") {
+    window.parent.postMessage({ type: "screen", file: "00-streaming" }, "*");
+  }
+
+  return () => document.removeEventListener("click", onClick);
+}
+
+/* Dot indicators of the carousels inside `root`. Returns the cleanup. */
+export function initDots(root: ParentNode): () => void {
   const offs: (() => void)[] = [];
-  document.querySelectorAll<HTMLElement>("[data-dots-for]").forEach((dots) => {
+  root.querySelectorAll<HTMLElement>("[data-dots-for]").forEach((dots) => {
     const sc = document.getElementById(dots.dataset.dotsFor!);
     if (!sc) return;
     const spans = [...dots.children];
@@ -33,13 +44,5 @@ export function initProto(): () => void {
     sc.addEventListener("scroll", onScroll, { passive: true });
     offs.push(() => sc.removeEventListener("scroll", onScroll));
   });
-
-  if (window.parent !== window) {
-    window.parent.postMessage({ type: "screen", file: location.pathname.split("/").pop() }, "*");
-  }
-
-  return () => {
-    document.removeEventListener("click", onClick);
-    offs.forEach((f) => f());
-  };
+  return () => offs.forEach((f) => f());
 }

@@ -1,16 +1,11 @@
 import "@/styles/screen-08.css";
-import SubHeader from "@/components/SubHeader";
-import BottomBar from "@/components/BottomBar";
 import BlockTradeClient from "@/components/BlockTradeClient";
-import type { Metadata } from "next";
 
-// Generated from legacy/screens/09-yt-products.html · Figma 6296:7127
-export const metadata: Metadata = { title: "YT Products" };
+// Panel content (header + ask bar live in components/app/YuantaApp). Generated from legacy/screens/09-yt-products.html · Figma 6296:7127
 
-export default function Page() {
+export default function YtProductsPanel() {
   return (
     <>
-      <SubHeader active="yt-products" />
       <main className="frame frame--sub bt-frame bt-frame--09">
         {" "}
         <div
@@ -211,7 +206,7 @@ export default function Page() {
                 </div>{" "}
                 <div className="bt-actions bt-actions--full">
                   {" "}
-                  <a className="bt-btn bt-btn--outline" href="/screens/07-research" data-nav="">
+                  <a className="bt-btn bt-btn--outline" href="/yuanta-service?screen=07-research" data-nav="">
                     <img src="/assets/icons/book-open-text.svg" alt="" />
                     {"Research"}
                   </a>{" "}
@@ -240,7 +235,7 @@ export default function Page() {
                 </div>{" "}
                 <div className="bt-actions bt-actions--full">
                   {" "}
-                  <a className="bt-btn bt-btn--outline" href="/screens/07-research" data-nav="">
+                  <a className="bt-btn bt-btn--outline" href="/yuanta-service?screen=07-research" data-nav="">
                     <img src="/assets/icons/book-open-text.svg" alt="" />
                     {"Research"}
                   </a>{" "}
@@ -269,7 +264,7 @@ export default function Page() {
                 </div>{" "}
                 <div className="bt-actions bt-actions--full">
                   {" "}
-                  <a className="bt-btn bt-btn--outline" href="/screens/07-research" data-nav="">
+                  <a className="bt-btn bt-btn--outline" href="/yuanta-service?screen=07-research" data-nav="">
                     <img src="/assets/icons/book-open-text.svg" alt="" />
                     {"Research"}
                   </a>{" "}
@@ -321,7 +316,7 @@ export default function Page() {
                 </div>{" "}
                 <div className="bt-actions bt-actions--full">
                   {" "}
-                  <a className="bt-btn bt-btn--outline" href="/screens/07-research" data-nav="">
+                  <a className="bt-btn bt-btn--outline" href="/yuanta-service?screen=07-research" data-nav="">
                     <img src="/assets/icons/book-open-text.svg" alt="" />
                     {"Research"}
                   </a>{" "}
@@ -350,7 +345,7 @@ export default function Page() {
                 </div>{" "}
                 <div className="bt-actions bt-actions--full">
                   {" "}
-                  <a className="bt-btn bt-btn--outline" href="/screens/07-research" data-nav="">
+                  <a className="bt-btn bt-btn--outline" href="/yuanta-service?screen=07-research" data-nav="">
                     <img src="/assets/icons/book-open-text.svg" alt="" />
                     {"Research"}
                   </a>{" "}
@@ -379,7 +374,7 @@ export default function Page() {
                 </div>{" "}
                 <div className="bt-actions bt-actions--full">
                   {" "}
-                  <a className="bt-btn bt-btn--outline" href="/screens/07-research" data-nav="">
+                  <a className="bt-btn bt-btn--outline" href="/yuanta-service?screen=07-research" data-nav="">
                     <img src="/assets/icons/book-open-text.svg" alt="" />
                     {"Research"}
                   </a>{" "}
@@ -411,13 +406,13 @@ export default function Page() {
               </div>{" "}
               <div className="bt-ai__tags">
                 {" "}
-                <a href="/screens/02-ai-assistant" data-nav="">
+                <a href="/yuanta-service?screen=02-ai-assistant" data-nav="">
                   {"Compare AOT vs DELTA setup "}
                 </a>{" "}
-                <a href="/screens/02-ai-assistant" data-nav="">
+                <a href="/yuanta-service?screen=02-ai-assistant" data-nav="">
                   {"Explain margin call risks"}
                 </a>{" "}
-                <a href="/screens/02-ai-assistant" data-nav="">
+                <a href="/yuanta-service?screen=02-ai-assistant" data-nav="">
                   {"How does Shorting work?"}
                 </a>{" "}
               </div>{" "}
@@ -510,7 +505,6 @@ export default function Page() {
           </div>{" "}
         </section>{" "}
       </main>
-      <BottomBar />
       <BlockTradeClient />
     </>
   );

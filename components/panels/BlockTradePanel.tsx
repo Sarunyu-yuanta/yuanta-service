@@ -1,16 +1,11 @@
 import "@/styles/screen-08.css";
-import SubHeader from "@/components/SubHeader";
-import BottomBar from "@/components/BottomBar";
 import BlockTradeClient from "@/components/BlockTradeClient";
-import type { Metadata } from "next";
 
-// Generated from legacy/screens/08-block-trade.html · Figma 6243:7791
-export const metadata: Metadata = { title: "Block Trade" };
+// Panel content (header + ask bar live in components/app/YuantaApp). Generated from legacy/screens/08-block-trade.html · Figma 6243:7791
 
-export default function Page() {
+export default function BlockTradePanel() {
   return (
     <>
-      <SubHeader active="block-trade" />
       <main className="frame frame--sub bt-frame bt-frame--08">
         {" "}
         <div
@@ -359,13 +354,13 @@ export default function Page() {
               </div>{" "}
               <div className="bt-ai__tags">
                 {" "}
-                <a href="/screens/02-ai-assistant" data-nav="">
+                <a href="/yuanta-service?screen=02-ai-assistant" data-nav="">
                   {"Compare AOT vs DELTA setup "}
                 </a>{" "}
-                <a href="/screens/02-ai-assistant" data-nav="">
+                <a href="/yuanta-service?screen=02-ai-assistant" data-nav="">
                   {"Explain margin call risks"}
                 </a>{" "}
-                <a href="/screens/02-ai-assistant" data-nav="">
+                <a href="/yuanta-service?screen=02-ai-assistant" data-nav="">
                   {"How does Shorting work?"}
                 </a>{" "}
               </div>{" "}
@@ -552,7 +547,6 @@ export default function Page() {
           </div>{" "}
         </section>{" "}
       </main>
-      <BottomBar />
       <BlockTradeClient />
     </>
   );

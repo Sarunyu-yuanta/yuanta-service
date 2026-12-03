@@ -1,15 +1,10 @@
 import "@/styles/screen-03.css";
-import SubHeader from "@/components/SubHeader";
-import BottomBar from "@/components/BottomBar";
-import type { Metadata } from "next";
 
-// Generated from legacy/screens/03-account.html · Figma 6103:94108
-export const metadata: Metadata = { title: "Account" };
+// Panel content (header + ask bar live in components/app/YuantaApp). Generated from legacy/screens/03-account.html · Figma 6103:94108
 
-export default function Page() {
+export default function AccountPanel() {
   return (
     <>
-      <SubHeader active="none" />
       <main className="frame frame--sub ac-frame">
         {" "}
         <div className="ac-top">
@@ -111,7 +106,7 @@ export default function Page() {
                 </span>{" "}
                 <span className="menu__label">{"Transfer"}</span>{" "}
               </div>{" "}
-              <a className="menu" href="/screens/04-explore-transactions" data-nav="">
+              <a className="menu" href="/yuanta-service?screen=04-explore-transactions" data-nav="">
                 {" "}
                 <span className="menu__icon stroke-in">
                   <img src="/assets/icons/dots-nine.svg" alt="" />
@@ -163,7 +158,6 @@ export default function Page() {
           </a>{" "}
         </section>{" "}
       </main>
-      <BottomBar />
     </>
   );
 }

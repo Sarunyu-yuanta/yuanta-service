@@ -1,15 +1,10 @@
 import "@/styles/screen-07.css";
-import SubHeader from "@/components/SubHeader";
-import BottomBar from "@/components/BottomBar";
-import type { Metadata } from "next";
 
-// Generated from legacy/screens/07-research.html · Figma 6238:4630
-export const metadata: Metadata = { title: "Research" };
+// Panel content (header + ask bar live in components/app/YuantaApp). Generated from legacy/screens/07-research.html · Figma 6238:4630
 
-export default function Page() {
+export default function ResearchPanel() {
   return (
     <>
-      <SubHeader active="research" />
       <main className="frame frame--sub">
         {" "}
         {/* Morning Brief (6238:4634) */}{" "}
@@ -519,7 +514,6 @@ export default function Page() {
           </a>{" "}
         </section>{" "}
       </main>
-      <BottomBar />
     </>
   );
 }
